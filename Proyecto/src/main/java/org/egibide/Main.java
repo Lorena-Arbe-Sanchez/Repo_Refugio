@@ -69,8 +69,9 @@ public class Main {
                 System.out.println("4. Gestión del refugio");
                 System.out.println("5. Exportar datos a XML y JSON");
                 System.out.println("6. Metadatos de MongoDB");
-                System.out.println("7. Búsquedas y estadísticas");
-                System.out.println("8. Ayuda");
+                System.out.println("7. Búsquedas avanzadas");
+                System.out.println("8. Análisis y estadísticas");
+                System.out.println("9. Ayuda");
                 System.out.println("0. Salir");
 
                 opcion = leerEntero(sc, "\nElige una opción: ");
@@ -103,11 +104,14 @@ public class Main {
                         break;
 
                     case 7:
-                        // TODO : Hacer (igual hay que renombrar la opción del menú y organizar las opciones)
-                        System.out.println("\nFuncionalidad pendiente de implementar.");
+                        menuBusquedas(sc, animalService, adoptanteService, adopcionService);
                         break;
 
                     case 8:
+                        estadisticasGlobales(animalService, adoptanteService, adopcionService);
+                        break;
+
+                    case 9:
                         mostrarAyuda();
                         break;
 
