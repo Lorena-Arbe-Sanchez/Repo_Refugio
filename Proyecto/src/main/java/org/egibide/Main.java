@@ -244,7 +244,7 @@ public class Main {
             animal.setEdad(leerEdad(sc));
             animal.setSexo(leerSexo(sc));
             animal.setDescripcion(leerTexto(sc, "Descripción: "));
-            animal.setFechaIngreso(leerFecha(sc, "Fecha de ingreso (dd/MM/yyyy): "));
+            animal.setFechaIngreso(leerFecha(sc));
 
             // El servicio asigna el estado disponible por defecto
             animal.setHistorialMedico(new java.util.ArrayList<>());
@@ -313,7 +313,6 @@ public class Main {
 
         System.out.println("\n===== ANIMALES REGISTRADOS =====");
 
-        // TODO : Hacer esto de mostrar los datos así tambn en "mostrarAdopcion"
         System.out.println("ID ~ Nombre ~ Especie ~ Raza");
         System.out.println("------------------------------------------------------------");
 
@@ -967,9 +966,12 @@ public class Main {
         Animal animal = animalService.buscarPorId(adopcion.getAnimalId());
 
         if (animal != null) {
-            System.out.println("Animal: " + animal.getNombre());
-            System.out.println("Especie: " + animal.getEspecie());
-            System.out.println("Raza: " + animal.getRaza());
+            System.out.println("=== DATOS DEL ANIMAL: ===");
+            System.out.println("ID ~ Nombre ~ Especie ~ Raza");
+            System.out.println(animal.getId() + " ~ " +
+                    animal.getNombre() + " ~ " +
+                    animal.getEspecie() + " ~ " +
+                    animal.getRaza());
         } else {
             System.out.println("ID del animal: " + adopcion.getAnimalId());
         }
@@ -1297,22 +1299,6 @@ public class Main {
         }
     }
 
-    // Leer y validar un CIF
-    private static String leerCif(Scanner sc) {
-
-        while (true) {
-
-            System.out.print("CIF: ");
-            String cif = sc.nextLine();
-
-            try {
-                return Validaciones.validarCif(cif);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
     // Leer un ObjectId válido de MongoDB
     private static ObjectId leerObjectId(Scanner sc, String mensaje) {
 
@@ -1331,14 +1317,14 @@ public class Main {
     }
 
     // Leer una fecha válida
-    private static Date leerFecha(Scanner sc, String mensaje) {
+    private static Date leerFecha(Scanner sc) {
 
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
         formato.setLenient(false);
 
         while (true) {
 
-            System.out.print(mensaje);
+            System.out.print("Fecha de ingreso (dd/MM/yyyy): ");
 
             String texto = sc.nextLine().trim();
 
