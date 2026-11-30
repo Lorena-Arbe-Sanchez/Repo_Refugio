@@ -259,10 +259,7 @@ public class Main {
         }
     }
 
-    // TODO : En las funciones de modificar hacer q saque la info actual + Lo de q si se da al Enter q se queden los datos actuales (falta en modificarAdoptante y modificarRefugio)
     private static void modificarAnimal(Scanner sc, AnimalService animalService) {
-
-        // TODO : En las de modificar, primero habrá q comprobar q exista algún animal (por ejemplo usando la funcion de listar)
 
         try {
 
@@ -523,25 +520,37 @@ public class Main {
                 return;
             }
 
-            mostrarAdoptante(adoptante);
+            System.out.println("\nIntroduce los nuevos datos (pulsa Enter para mantener el valor actual):");
 
-            System.out.println("\nIntroduce los nuevos datos:");
+            adoptante.setNombre(leerTextoActual(sc,
+                    "Nombre (" + adoptante.getNombre() + "): ", adoptante.getNombre()));
 
-            adoptante.setNombre(leerTexto(sc, "Nombre: "));
-            adoptante.setApellido1(leerTexto(sc, "Primer apellido: "));
-            adoptante.setApellido2(leerTexto(sc, "Segundo apellido: "));
-            adoptante.setTelefono(leerTelefono(sc));
-            adoptante.setDireccion(leerTexto(sc, "Dirección: "));
-            adoptante.setEmail(leerEmail(sc));
+            adoptante.setApellido1(leerTextoActual(sc,
+                    "Primer apellido (" + adoptante.getApellido1() + "): ", adoptante.getApellido1()));
 
-            String tipoAnimal = leerTexto(sc, "Tipo de animal preferido: ");
-            String tamanoPreferido = leerTexto(sc, "Tamaño preferido: ");
+            adoptante.setApellido2(leerTextoActual(sc,
+                    "Segundo apellido (" + adoptante.getApellido2() + "): ", adoptante.getApellido2()));
 
-            Document preferencias = new Document()
+            adoptante.setTelefono(leerTelefonoActual(sc, adoptante.getTelefono()));
+
+            adoptante.setDireccion(leerTextoActual(sc,
+                    "Dirección (" + adoptante.getDireccion() + "): ", adoptante.getDireccion()));
+
+            adoptante.setEmail(leerEmailActual(sc, adoptante.getEmail()));
+
+            Document preferencias = adoptante.getPreferenciasAdopcion();
+
+            String tipoAnimal = leerTextoActual(sc,
+                    "Tipo de animal preferido (" + preferencias.getString("tipoAnimal") + "): ",
+                    preferencias.getString("tipoAnimal"));
+
+            String tamanoPreferido = leerTextoActual(sc,
+                    "Tamaño preferido (" + preferencias.getString("tamanoPreferido") + "): ",
+                    preferencias.getString("tamanoPreferido"));
+
+            adoptante.setPreferenciasAdopcion(new Document()
                     .append("tipoAnimal", tipoAnimal)
-                    .append("tamanoPreferido", tamanoPreferido);
-
-            adoptante.setPreferenciasAdopcion(preferencias);
+                    .append("tamanoPreferido", tamanoPreferido));
 
             if (adoptanteService.actualizar(dni, adoptante)) {
                 System.out.println("\n✅ Adoptante modificado correctamente.");
@@ -1047,17 +1056,24 @@ public class Main {
                 return;
             }
 
-            mostrarRefugio(refugio);
+            System.out.println("\nIntroduce los nuevos datos (pulsa Enter para mantener el valor actual):");
 
-            System.out.println("\nIntroduce los nuevos datos:");
+            refugio.setNombre(leerTextoActual(sc,
+                    "Nombre (" + refugio.getNombre() + "): ", refugio.getNombre()));
 
-            refugio.setNombre(leerTexto(sc, "Nombre: "));
-            refugio.setRazonSocial(leerTexto(sc, "Razón social: "));
-            refugio.setFechaApertura(leerFecha(sc, "Fecha de apertura (dd/MM/yyyy): "));
-            refugio.setDireccion(leerTexto(sc, "Dirección: "));
-            refugio.setCif(leerCif(sc));
-            refugio.setTelefono(leerTelefono(sc));
-            refugio.setCorreo(leerEmail(sc));
+            refugio.setRazonSocial(leerTextoActual(sc,
+                    "Razón social (" + refugio.getRazonSocial() + "): ", refugio.getRazonSocial()));
+
+            refugio.setFechaApertura(leerFechaActual(sc, refugio.getFechaApertura()));
+
+            refugio.setDireccion(leerTextoActual(sc,
+                    "Dirección (" + refugio.getDireccion() + "): ", refugio.getDireccion()));
+
+            refugio.setCif(leerCifActual(sc, refugio.getCif()));
+
+            refugio.setTelefono(leerTelefonoActual(sc, refugio.getTelefono()));
+
+            refugio.setCorreo(leerEmailActual(sc, refugio.getCorreo()));
 
             refugioService.guardar(refugio);
 
@@ -1401,7 +1417,6 @@ public class Main {
         return texto;
     }
 
-    // Leer una edad y mantener la actual si se pulsa Enter
     private static Integer leerEdadActual(Scanner sc, Integer edadActual) {
 
         while (true) {
@@ -1430,7 +1445,6 @@ public class Main {
         }
     }
 
-    // Leer el sexo y mantener el actual si se pulsa Enter
     private static String leerSexoActual(Scanner sc, String sexoActual) {
 
         while (true) {
@@ -1459,7 +1473,6 @@ public class Main {
         }
     }
 
-    // Leer una fecha y mantener la actual si se pulsa Enter
     private static Date leerFechaActual(Scanner sc, Date fechaActual) {
 
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
@@ -1485,6 +1498,63 @@ public class Main {
                 Validaciones.validarFecha(fecha, "La fecha");
                 return fecha;
             } catch (ParseException | IllegalArgumentException e) {
+                System.out.println("❌ " + e.getMessage());
+            }
+        }
+    }
+
+    private static String leerTelefonoActual(Scanner sc, String telefonoActual) {
+
+        while (true) {
+
+            System.out.print("Teléfono (" + telefonoActual + "): ");
+            String telefono = sc.nextLine().trim();
+
+            if (telefono.isEmpty()) {
+                return telefonoActual;
+            }
+
+            try {
+                return Validaciones.validarTelefono(telefono);
+            } catch (IllegalArgumentException e) {
+                System.out.println("❌ " + e.getMessage());
+            }
+        }
+    }
+
+    private static String leerEmailActual(Scanner sc, String emailActual) {
+
+        while (true) {
+
+            System.out.print("Correo electrónico (" + emailActual + "): ");
+            String email = sc.nextLine().trim();
+
+            if (email.isEmpty()) {
+                return emailActual;
+            }
+
+            try {
+                return Validaciones.validarEmail(email);
+            } catch (IllegalArgumentException e) {
+                System.out.println("❌ " + e.getMessage());
+            }
+        }
+    }
+
+    private static String leerCifActual(Scanner sc, String cifActual) {
+
+        while (true) {
+
+            System.out.print("CIF (" + cifActual + "): ");
+            String cif = sc.nextLine().trim();
+
+            if (cif.isEmpty()) {
+                return cifActual;
+            }
+
+            try {
+                return Validaciones.validarCif(cif);
+            } catch (IllegalArgumentException e) {
                 System.out.println("❌ " + e.getMessage());
             }
         }
