@@ -216,6 +216,56 @@ public class Exportaciones {
         }
     }
 
+    // Exportar un informe a XML
+    public static void exportarInformeXML(String nombreArchivo, Map<String, Object> informe) {
+
+        try {
+            Path carpeta = Paths.get("datos", "xml");
+            Files.createDirectories(carpeta);
+
+            Path archivo = carpeta.resolve(nombreArchivo);
+
+            XMLOutputFactory fabrica = XMLOutputFactory.newInstance();
+
+            try (OutputStream salida = Files.newOutputStream(archivo)) {
+
+                XMLStreamWriter escritor = fabrica.createXMLStreamWriter(salida, "UTF-8");
+
+                escritor.writeStartDocument("UTF-8", "1.0");
+                escribirElemento(escritor, "informe", informe);
+                escritor.writeEndDocument();
+                escritor.close();
+            }
+
+            System.out.println("✅ Informe XML exportado: " + archivo);
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al exportar XML: " + e.getMessage());
+        }
+    }
+
+    // Exportar un informe a JSON
+    public static void exportarInformeJSON(String nombreArchivo, Map<String, Object> informe) {
+
+        try {
+            Path carpeta = Paths.get("datos", "json");
+            Files.createDirectories(carpeta);
+
+            Gson gson = new GsonBuilder()
+                    .setPrettyPrinting()
+                    .serializeNulls()
+                    .create();
+
+            Path archivo = carpeta.resolve(nombreArchivo);
+            Files.writeString(archivo, gson.toJson(informe));
+
+            System.out.println("✅ Informe JSON exportado: " + archivo);
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al exportar JSON: " + e.getMessage());
+        }
+    }
+
     // Escribir los datos en formato XML
     private static void escribirElemento(
             XMLStreamWriter escritor, String nombre, Object valor)

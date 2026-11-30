@@ -17,10 +17,8 @@ import org.egibide.utils.Validaciones;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class Main {
 
@@ -69,9 +67,8 @@ public class Main {
                 System.out.println("4. Gestión del refugio");
                 System.out.println("5. Exportar datos a XML y JSON");
                 System.out.println("6. Metadatos de MongoDB");
-                System.out.println("7. Búsquedas avanzadas");
-                System.out.println("8. Análisis y estadísticas");
-                System.out.println("9. Ayuda");
+                System.out.println("7. Análisis y estadísticas");
+                System.out.println("8. Ayuda");
                 System.out.println("0. Salir");
 
                 opcion = leerEntero(sc, "\nElige una opción: ");
@@ -104,14 +101,10 @@ public class Main {
                         break;
 
                     case 7:
-                        menuBusquedas(sc, animalService, adoptanteService, adopcionService);
+                        menuEstadisticas(sc, animalService, adoptanteService, adopcionService);
                         break;
 
                     case 8:
-                        estadisticasGlobales(animalService, adoptanteService, adopcionService);
-                        break;
-
-                    case 9:
                         mostrarAyuda();
                         break;
 
@@ -180,7 +173,7 @@ public class Main {
             System.out.println("2. Dar de alta un animal");
             System.out.println("3. Modificar un animal");
             System.out.println("4. Dar de baja un animal");
-            System.out.println("5. Buscar animales");
+            System.out.println("5. Búsquedas avanzadas");
             System.out.println("0. ↩️ Volver al menú principal");
 
             opcion = leerEntero(sc, "\nElige una opción: ");
@@ -204,7 +197,7 @@ public class Main {
                     break;
 
                 case 5:
-                    buscarAnimal(sc, animalService);
+                    busquedaAvanzadaAnimales(sc, animalService);
                     break;
 
                 case 0:
@@ -248,7 +241,7 @@ public class Main {
             animal.setEdad(leerEdad(sc));
             animal.setSexo(leerSexo(sc));
             animal.setDescripcion(leerTexto(sc, "Descripción: "));
-            animal.setFechaIngreso(leerFecha(sc));
+            animal.setFechaIngreso(leerFecha(sc, "Fecha de ingreso (dd/MM/yyyy): "));
 
             // El servicio asigna el estado disponible por defecto
             animal.setHistorialMedico(new java.util.ArrayList<>());
@@ -367,6 +360,47 @@ public class Main {
         }
     }
 
+    // TODO : Gestionar mejor esta función
+    // Búsqueda avanzada de animales
+    private static void busquedaAvanzadaAnimales(Scanner sc, AnimalService service) {
+
+        try {
+            System.out.println("\n===== BÚSQUEDA AVANZADA DE ANIMALES =====");
+
+            String nombre = leerOpcional(sc, "Nombre (Enter para omitir): ");
+            String especie = leerOpcional(sc, "Especie (Enter para omitir): ");
+            String raza = leerOpcional(sc, "Raza (Enter para omitir): ");
+            String estado = leerOpcional(sc, "Estado (Enter para omitir): ");
+
+            int edadMin = leerEntero(sc, "Edad mínima: ");
+            int edadMax = leerEntero(sc, "Edad máxima: ");
+
+            if (edadMin < 0 || edadMax < edadMin) {
+                System.out.println("⚠️ Intervalo de edades no válido.");
+                return;
+            }
+
+            List<Animal> resultados = service.listar().stream()
+                    .filter(a -> contiene(a.getNombre(), nombre))
+                    .filter(a -> contiene(a.getEspecie(), especie))
+                    .filter(a -> contiene(a.getRaza(), raza))
+                    .filter(a -> contiene(a.getEstado(), estado))
+                    .filter(a -> a.getEdad() != null
+                            && a.getEdad() >= edadMin
+                            && a.getEdad() <= edadMax)
+                    .collect(Collectors.toList());
+
+            System.out.println("\nAnimales encontrados: " + resultados.size());
+
+            for (Animal animal : resultados) {
+                mostrarAnimal(animal);
+            }
+
+        } catch (Exception e) {
+            System.out.println("❌ Error en la búsqueda: " + e.getMessage());
+        }
+    }
+
     private static void buscarAnimal(Scanner sc, AnimalService animalService) {
 
         try {
@@ -421,7 +455,7 @@ public class Main {
             System.out.println("2. Registrar un adoptante");
             System.out.println("3. Modificar un adoptante");
             System.out.println("4. Dar de baja un adoptante");
-            System.out.println("5. Buscar adoptantes");
+            System.out.println("5. Búsquedas avanzadas");
             System.out.println("0. ↩️ Volver al menú principal");
 
             opcion = leerEntero(sc, "\nElige una opción: ");
@@ -445,7 +479,7 @@ public class Main {
                     break;
 
                 case 5:
-                    buscarAdoptante(sc, adoptanteService);
+                    busquedaAvanzadaAdoptantes(sc, adoptanteService);
                     break;
 
                 case 0:
@@ -600,6 +634,45 @@ public class Main {
         }
     }
 
+    // TODO : Gestionar mejor esta función
+    // Búsqueda avanzada de adoptantes
+    private static void busquedaAvanzadaAdoptantes(Scanner sc, AdoptanteService service) {
+
+        try {
+            System.out.println("\n===== BÚSQUEDA AVANZADA DE ADOPTANTES =====");
+
+            String dni = leerOpcional(sc, "DNI (Enter para omitir): ");
+            String nombre = leerOpcional(sc, "Nombre (Enter para omitir): ");
+            String apellido1 = leerOpcional(sc, "Primer apellido (Enter para omitir): ");
+            String apellido2 = leerOpcional(sc, "Segundo apellido (Enter para omitir): ");
+            String tipoAnimal = leerOpcional(sc, "Tipo de animal preferido (Enter para omitir): ");
+            String tamano = leerOpcional(sc, "Tamaño preferido (Enter para omitir): ");
+
+            List<Adoptante> resultados = service.listar().stream()
+                    .filter(a -> contiene(a.getDni(), dni))
+                    .filter(a -> contiene(a.getNombre(), nombre))
+                    .filter(a -> contiene(a.getApellido1(), apellido1))
+                    .filter(a -> contiene(a.getApellido2(), apellido2))
+                    .filter(a -> tipoAnimal.isBlank()
+                            || (a.getPreferenciasAdopcion() != null
+                            && contiene(a.getPreferenciasAdopcion().getString("tipoAnimal"), tipoAnimal)))
+
+                    .filter(a -> tamano.isBlank()
+                            || (a.getPreferenciasAdopcion() != null
+                            && contiene(a.getPreferenciasAdopcion().getString("tamanoPreferido"), tamano)))
+                    .collect(Collectors.toList());
+
+            System.out.println("\nAdoptantes encontrados: " + resultados.size());
+
+            for (Adoptante adoptante : resultados) {
+                mostrarAdoptante(adoptante);
+            }
+
+        } catch (Exception e) {
+            System.out.println("❌ Error en la búsqueda: " + e.getMessage());
+        }
+    }
+
     private static void buscarAdoptante(Scanner sc, AdoptanteService adoptanteService) {
 
         try {
@@ -650,13 +723,11 @@ public class Main {
             System.out.println("\n===== GESTIÓN DE ADOPCIONES =====");
             System.out.println("1. Listar adopciones");
             System.out.println("2. Crear solicitud de adopción");
-            System.out.println("3. Buscar adopción por ID");
-            System.out.println("4. Buscar adopciones por animal");
-            System.out.println("5. Buscar adopciones por adoptante");
-            System.out.println("6. Aprobar solicitud");
-            System.out.println("7. Rechazar solicitud");
-            System.out.println("8. Modificar observaciones");
-            System.out.println("9. Dar de baja una solicitud rechazada");
+            System.out.println("3. Aprobar solicitud");
+            System.out.println("4. Rechazar solicitud");
+            System.out.println("5. Modificar observaciones");
+            System.out.println("6. Dar de baja una solicitud rechazada");
+            System.out.println("7. Búsquedas avanzadas");
             System.out.println("0. ↩️ Volver al menú principal");
 
             opcion = leerEntero(sc, "\nElige una opción: ");
@@ -672,31 +743,23 @@ public class Main {
                     break;
 
                 case 3:
-                    buscarAdopcion(sc, adopcionService, animalService);
-                    break;
-
-                case 4:
-                    buscarAdopcionesPorAnimal(sc, adopcionService, animalService);
-                    break;
-
-                case 5:
-                    buscarAdopcionesPorAdoptante(sc, adopcionService, animalService);
-                    break;
-
-                case 6:
                     aprobarAdopcion(sc, adopcionService, animalService);
                     break;
 
-                case 7:
+                case 4:
                     rechazarAdopcion(sc, adopcionService, animalService);
                     break;
 
-                case 8:
+                case 5:
                     modificarObservacionesAdopcion(sc, adopcionService, animalService);
                     break;
 
-                case 9:
+                case 6:
                     darDeBajaAdopcion(sc, adopcionService, animalService);
+                    break;
+
+                case 7:
+                    busquedaAvanzadaAdopciones(sc, adopcionService, animalService);
                     break;
 
                 case 0:
@@ -961,6 +1024,63 @@ public class Main {
         }
     }
 
+    // TODO : Gestionar mejor esta función
+    // Búsqueda avanzada de adopciones
+    private static void busquedaAvanzadaAdopciones(Scanner sc, AdopcionService service,
+                                                   AnimalService animalService) {
+
+        try {
+            System.out.println("\n===== BÚSQUEDA AVANZADA DE ADOPCIONES =====");
+
+            String dni = leerOpcional(sc, "DNI del adoptante (Enter para omitir): ");
+            String estado = leerOpcional(sc, "Estado (Enter para omitir): ");
+            String idAnimal = leerOpcional(sc, "ID del animal (Enter para omitir): ");
+
+            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+
+            if (hasta.before(desde)) {
+                System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
+                return;
+            }
+
+            Calendar calendario = Calendar.getInstance();
+            calendario.setTime(hasta);
+            calendario.add(Calendar.DAY_OF_MONTH, 1);
+            Date limite = calendario.getTime();
+
+            ObjectId animalId = null;
+
+            if (!idAnimal.isBlank()) {
+                if (!ObjectId.isValid(idAnimal)) {
+                    System.out.println("⚠️ El ID del animal no es válido.");
+                    return;
+                }
+                animalId = new ObjectId(idAnimal);
+            }
+
+            final ObjectId idFiltro = animalId;
+
+            List<Adopcion> resultados = service.listar().stream()
+                    .filter(a -> contiene(a.getDniAdoptante(), dni))
+                    .filter(a -> contiene(a.getEstado(), estado))
+                    .filter(a -> idFiltro == null || idFiltro.equals(a.getAnimalId()))
+                    .filter(a -> a.getFechaSolicitud() != null
+                            && !a.getFechaSolicitud().before(desde)
+                            && a.getFechaSolicitud().before(limite))
+                    .collect(Collectors.toList());
+
+            System.out.println("\nAdopciones encontradas: " + resultados.size());
+
+            for (Adopcion adopcion : resultados) {
+                mostrarAdopcion(adopcion, animalService);
+            }
+
+        } catch (Exception e) {
+            System.out.println("❌ Error en la búsqueda: " + e.getMessage());
+        }
+    }
+
     private static void mostrarAdopcion(Adopcion adopcion, AnimalService animalService) {
 
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
@@ -1190,6 +1310,279 @@ public class Main {
         } while (opcion != 0);
     }
 
+    private static void menuEstadisticas(Scanner sc, AnimalService animalService, AdoptanteService adoptanteService,
+                                         AdopcionService adopcionService) {
+
+        int opcion;
+
+        do {
+            System.out.println("\n===== ANÁLISIS Y ESTADÍSTICAS =====");
+            System.out.println("1. Histórico de adoptante");
+            System.out.println("2. Estadísticas del refugio");
+            System.out.println("3. Estadísticas de adopciones");
+            System.out.println("0. Volver al menú principal");
+
+            opcion = leerEntero(sc, "\nElige una opción: ");
+
+            switch (opcion) {
+                case 1:
+                    historicoAdoptante(sc, adoptanteService, adopcionService, animalService);
+                    break;
+                case 2:
+                    estadisticasRefugio(sc, animalService, adopcionService);
+                    break;
+                case 3:
+                    estadisticasAdopciones(sc, animalService, adopcionService);
+                    break;
+                case 0:
+                    break;
+                default:
+                    System.out.println("⚠️ Opción no válida.");
+            }
+
+        } while (opcion != 0);
+    }
+
+    // Histórico de solicitudes de un adoptante durante un periodo
+    private static void historicoAdoptante(Scanner sc, AdoptanteService adoptanteService,
+                                           AdopcionService adopcionService,
+                                           AnimalService animalService) {
+
+        try {
+            System.out.println("\n===== HISTÓRICO DE ADOPTANTE =====");
+
+            String dni = leerDni(sc, "DNI del adoptante: ");
+            Adoptante adoptante = adoptanteService.buscarPorDni(dni);
+
+            if (adoptante == null) {
+                System.out.println("⚠️ No existe ese adoptante.");
+                return;
+            }
+
+            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+
+            if (hasta.before(desde)) {
+                System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
+                return;
+            }
+
+            Calendar calendario = Calendar.getInstance();
+            calendario.setTime(hasta);
+            calendario.add(Calendar.DAY_OF_MONTH, 1);
+            Date limite = calendario.getTime();
+
+            List<Adopcion> resultados = adopcionService.buscarPorAdoptante(dni)
+                    .stream()
+                    .filter(a -> a.getFechaSolicitud() != null)
+                    .filter(a -> !a.getFechaSolicitud().before(desde)
+                            && a.getFechaSolicitud().before(limite))
+                    .collect(Collectors.toList());
+
+            Map<String, Object> informe = new LinkedHashMap<>();
+            informe.put("dniAdoptante", dni);
+            informe.put("nombre", adoptante.getNombre() + " " + adoptante.getApellido1());
+            informe.put("fechaDesde", desde);
+            informe.put("fechaHasta", hasta);
+
+            List<Map<String, Object>> registros = new ArrayList<>();
+
+            System.out.println("\nAdoptante: " + adoptante.getNombre() + " " +
+                    adoptante.getApellido1());
+            System.out.println("Solicitudes encontradas: " + resultados.size());
+
+            for (Adopcion a : resultados) {
+                mostrarAdopcion(a, animalService);
+
+                Map<String, Object> registro = new LinkedHashMap<>();
+                registro.put("idAdopcion", a.getId().toString());
+                registro.put("animalId", a.getAnimalId().toString());
+                registro.put("fechaSolicitud", a.getFechaSolicitud());
+                registro.put("fechaResolucion", a.getFechaResolucion());
+                registro.put("estado", a.getEstado());
+                registro.put("observaciones", a.getObservaciones());
+
+                registros.add(registro);
+            }
+
+            informe.put("solicitudes", registros);
+            informe.put("totalSolicitudes", resultados.size());
+
+            Exportaciones.exportarInformeXML("HistoricoAdoptante.xml", informe);
+            Exportaciones.exportarInformeJSON("HistoricoAdoptante.json", informe);
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al consultar el histórico: " + e.getMessage());
+        }
+    }
+
+    // Estadísticas generales del refugio durante un periodo
+    private static void estadisticasRefugio(Scanner sc, AnimalService animalService,
+                                            AdopcionService adopcionService) {
+
+        try {
+            System.out.println("\n===== ESTADÍSTICAS DEL REFUGIO =====");
+
+            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+
+            if (hasta.before(desde)) {
+                System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
+                return;
+            }
+
+            Calendar calendario = Calendar.getInstance();
+            calendario.setTime(hasta);
+            calendario.add(Calendar.DAY_OF_MONTH, 1);
+            Date limite = calendario.getTime();
+
+            List<Animal> animales = animalService.listar();
+            List<Adopcion> adopciones = adopcionService.listar();
+
+            List<Animal> ingresos = animales.stream()
+                    .filter(a -> a.getFechaIngreso() != null)
+                    .filter(a -> !a.getFechaIngreso().before(desde)
+                            && a.getFechaIngreso().before(limite))
+                    .collect(Collectors.toList());
+
+            List<Adopcion> aprobadas = adopciones.stream()
+                    .filter(a -> "aprobada".equalsIgnoreCase(a.getEstado()))
+                    .filter(a -> a.getFechaResolucion() != null)
+                    .filter(a -> !a.getFechaResolucion().before(desde)
+                            && a.getFechaResolucion().before(limite))
+                    .collect(Collectors.toList());
+
+            long pendientes = animales.stream()
+                    .filter(a -> "reservado".equalsIgnoreCase(a.getEstado()))
+                    .count();
+
+            Map<String, Long> especies = ingresos.stream()
+                    .filter(a -> a.getEspecie() != null)
+                    .collect(Collectors.groupingBy(
+                            Animal::getEspecie,
+                            TreeMap::new,
+                            Collectors.counting()
+                    ));
+
+            System.out.println("\nPeriodo: " + desde + " - " + hasta);
+            System.out.println("Animales ingresados: " + ingresos.size());
+            System.out.println("Adopciones aprobadas: " + aprobadas.size());
+            System.out.println("Animales con solicitudes pendientes: " + pendientes);
+
+            System.out.println("\n===== ESPECIES MÁS FRECUENTES =====");
+
+            especies.forEach((especie, cantidad) ->
+                    System.out.println(especie + ": " + cantidad));
+
+            Map<String, Object> informe = new LinkedHashMap<>();
+            informe.put("fechaDesde", desde);
+            informe.put("fechaHasta", hasta);
+            informe.put("animalesIngresados", ingresos.size());
+            informe.put("adopcionesAprobadas", aprobadas.size());
+            informe.put("animalesConSolicitudesPendientes", pendientes);
+            informe.put("especies", especies);
+
+            Exportaciones.exportarInformeXML("EstadisticasRefugio.xml", informe);
+            Exportaciones.exportarInformeJSON("EstadisticasRefugio.json", informe);
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al calcular las estadísticas: " + e.getMessage());
+        }
+    }
+
+    // Estadísticas de las solicitudes de adopción
+    private static void estadisticasAdopciones(Scanner sc, AnimalService animalService,
+                                               AdopcionService adopcionService) {
+
+        try {
+            System.out.println("\n===== ESTADÍSTICAS DE ADOPCIONES =====");
+
+            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+
+            if (hasta.before(desde)) {
+                System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
+                return;
+            }
+
+            Calendar calendario = Calendar.getInstance();
+            calendario.setTime(hasta);
+            calendario.add(Calendar.DAY_OF_MONTH, 1);
+            Date limite = calendario.getTime();
+
+            List<Adopcion> adopciones = adopcionService.listar();
+
+            List<Adopcion> resueltas = adopciones.stream()
+                    .filter(a -> a.getFechaResolucion() != null)
+                    .filter(a -> !a.getFechaResolucion().before(desde)
+                            && a.getFechaResolucion().before(limite))
+                    .filter(a -> "aprobada".equalsIgnoreCase(a.getEstado())
+                            || "rechazada".equalsIgnoreCase(a.getEstado()))
+                    .collect(Collectors.toList());
+
+            long aprobadas = resueltas.stream()
+                    .filter(a -> "aprobada".equalsIgnoreCase(a.getEstado()))
+                    .count();
+
+            long rechazadas = resueltas.stream()
+                    .filter(a -> "rechazada".equalsIgnoreCase(a.getEstado()))
+                    .count();
+
+            double porcentajeAprobadas = resueltas.isEmpty()
+                    ? 0
+                    : aprobadas * 100.0 / resueltas.size();
+
+            double porcentajeRechazadas = resueltas.isEmpty()
+                    ? 0
+                    : rechazadas * 100.0 / resueltas.size();
+
+            long sumaDias = 0;
+            int totalDias = 0;
+
+            for (Adopcion a : resueltas) {
+
+                if (!"aprobada".equalsIgnoreCase(a.getEstado())) {
+                    continue;
+                }
+
+                Animal animal = animalService.buscarPorId(a.getAnimalId());
+
+                if (animal != null && animal.getFechaIngreso() != null) {
+                    long diferencia = a.getFechaResolucion().getTime()
+                            - animal.getFechaIngreso().getTime();
+
+                    sumaDias += diferencia / (1000L * 60 * 60 * 24);
+                    totalDias++;
+                }
+            }
+
+            double mediaDias = totalDias == 0 ? 0 : (double) sumaDias / totalDias;
+
+            System.out.println("\nSolicitudes resueltas: " + resueltas.size());
+            System.out.println("Aprobadas: " + aprobadas);
+            System.out.printf("Porcentaje aprobadas: %.2f%%%n", porcentajeAprobadas);
+            System.out.println("Rechazadas: " + rechazadas);
+            System.out.printf("Porcentaje rechazadas: %.2f%%%n", porcentajeRechazadas);
+            System.out.printf("Tiempo medio hasta la adopción: %.2f días%n", mediaDias);
+
+            Map<String, Object> informe = new LinkedHashMap<>();
+            informe.put("fechaDesde", desde);
+            informe.put("fechaHasta", hasta);
+            informe.put("solicitudesResueltas", resueltas.size());
+            informe.put("aprobadas", aprobadas);
+            informe.put("rechazadas", rechazadas);
+            informe.put("porcentajeAprobadas", porcentajeAprobadas);
+            informe.put("porcentajeRechazadas", porcentajeRechazadas);
+            informe.put("tiempoMedioAdopcionDias", mediaDias);
+
+            Exportaciones.exportarInformeXML("EstadisticasAdopciones.xml", informe);
+            Exportaciones.exportarInformeJSON("EstadisticasAdopciones.json", informe);
+
+        } catch (Exception e) {
+            System.out.println("❌ Error al calcular las estadísticas: " + e.getMessage());
+        }
+    }
+
     // Mostrar ayuda
     private static void mostrarAyuda() {
 
@@ -1321,14 +1714,14 @@ public class Main {
     }
 
     // Leer una fecha válida
-    private static Date leerFecha(Scanner sc) {
+    private static Date leerFecha(Scanner sc, String mensaje) {
 
         SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
         formato.setLenient(false);
 
         while (true) {
 
-            System.out.print("Fecha de ingreso (dd/MM/yyyy): ");
+            System.out.print(mensaje);
 
             String texto = sc.nextLine().trim();
 
@@ -1548,5 +1941,24 @@ public class Main {
                 System.out.println("❌ " + e.getMessage());
             }
         }
+    }
+
+    // Comprobar si un texto contiene el criterio de búsqueda
+    private static boolean contiene(String valor, String criterio) {
+
+        if (criterio == null || criterio.isBlank()) {
+            return true;
+        }
+
+        return valor != null &&
+                valor.toLowerCase(Locale.ROOT)
+                        .contains(criterio.toLowerCase(Locale.ROOT));
+    }
+
+    // Leer un criterio opcional
+    private static String leerOpcional(Scanner sc, String mensaje) {
+
+        System.out.print(mensaje);
+        return sc.nextLine().trim();
     }
 }

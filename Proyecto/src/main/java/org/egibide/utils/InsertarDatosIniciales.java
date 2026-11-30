@@ -2,6 +2,7 @@ package org.egibide.utils;
 
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.model.Indexes;
 import org.bson.Document;
 import org.bson.types.ObjectId;
 
@@ -28,6 +29,32 @@ public class InsertarDatosIniciales {
             MongoCollection<Document> adopciones = db.getCollection("adopciones");
             MongoCollection<Document> refugio = db.getCollection("refugio");
 
+            // Crear índices para optimizar las búsquedas
+
+            // Índices de animales
+            animales.createIndex(Indexes.ascending("nombre"));
+            animales.createIndex(Indexes.ascending("especie"));
+            animales.createIndex(Indexes.ascending("raza"));
+            animales.createIndex(Indexes.ascending("edad"));
+            animales.createIndex(Indexes.ascending("estado"));
+            animales.createIndex(Indexes.ascending("fechaIngreso"));
+
+            // Índices de adoptantes
+            adoptantes.createIndex(Indexes.ascending("nombre"));
+            adoptantes.createIndex(Indexes.ascending("apellido1"));
+            adoptantes.createIndex(Indexes.ascending("apellido2"));
+            adoptantes.createIndex(Indexes.ascending("preferenciasAdopcion.tipoAnimal"));
+            adoptantes.createIndex(Indexes.ascending("preferenciasAdopcion.tamanoPreferido"));
+
+            // Índices de adopciones
+            adopciones.createIndex(Indexes.ascending("animalId"));
+            adopciones.createIndex(Indexes.ascending("dniAdoptante"));
+            adopciones.createIndex(Indexes.ascending("fechaSolicitud"));
+            adopciones.createIndex(Indexes.ascending("fechaResolucion"));
+            adopciones.createIndex(Indexes.ascending("estado"));
+
+            System.out.println("✅ Índices creados correctamente.");
+
             // Comprobar que las colecciones están vacías
             if (animales.countDocuments() > 0 ||
                     adoptantes.countDocuments() > 0 ||
@@ -39,7 +66,7 @@ public class InsertarDatosIniciales {
                 return;
             }
 
-            System.out.println("Insertando datos iniciales...\n");
+            System.out.println("\nInsertando datos iniciales...\n");
 
             // 1. Insertar refugio
             Document datosRefugio = new Document("_id", "1")

@@ -4,10 +4,10 @@ Nombre BBDD: bd_refugio
 
 COLECCIONES DE LA BASE DE DATOS
 ----------------------------------------
-- animales | Documentos: 15 | Índices: 1
+- animales | Documentos: 15 | Índices: 7
+- adopciones | Documentos: 10 | Índices: 6
+- adoptantes | Documentos: 10 | Índices: 6
 - refugio | Documentos: 1 | Índices: 1
-- adoptantes | Documentos: 10 | Índices: 1
-- adopciones | Documentos: 10 | Índices: 1
 
 
 COLECCIÓN: animales
@@ -17,6 +17,24 @@ Número de documentos: 15
 ÍNDICES:
 - Nombre: _id_
   Campos: _id (B-tree ascendente) 
+  Único: No
+- Nombre: nombre_1
+  Campos: nombre (B-tree ascendente) 
+  Único: No
+- Nombre: especie_1
+  Campos: especie (B-tree ascendente) 
+  Único: No
+- Nombre: raza_1
+  Campos: raza (B-tree ascendente) 
+  Único: No
+- Nombre: edad_1
+  Campos: edad (B-tree ascendente) 
+  Único: No
+- Nombre: estado_1
+  Campos: estado (B-tree ascendente) 
+  Único: No
+- Nombre: fechaIngreso_1
+  Campos: fechaIngreso (B-tree ascendente) 
   Único: No
 
 ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
@@ -30,6 +48,81 @@ ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
 - fechaIngreso | Tipo: Date
 - estado | Tipo: String
 - historialMedico | Tipo: Array
+- eliminado | Tipo: Boolean
+
+
+COLECCIÓN: adopciones
+========================================
+Número de documentos: 10
+
+ÍNDICES:
+- Nombre: _id_
+  Campos: _id (B-tree ascendente) 
+  Único: No
+- Nombre: animalId_1
+  Campos: animalId (B-tree ascendente) 
+  Único: No
+- Nombre: dniAdoptante_1
+  Campos: dniAdoptante (B-tree ascendente) 
+  Único: No
+- Nombre: fechaSolicitud_1
+  Campos: fechaSolicitud (B-tree ascendente) 
+  Único: No
+- Nombre: fechaResolucion_1
+  Campos: fechaResolucion (B-tree ascendente) 
+  Único: No
+- Nombre: estado_1
+  Campos: estado (B-tree ascendente) 
+  Único: No
+
+ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
+- _id | Tipo: ObjectId
+- animalId | Tipo: ObjectId
+- dniAdoptante | Tipo: String
+- fechaSolicitud | Tipo: Date
+- fechaResolucion | Tipo: Date
+- estado | Tipo: String
+- observaciones | Tipo: String
+- seguimiento | Tipo: Array
+- eliminado | Tipo: Boolean
+
+
+COLECCIÓN: adoptantes
+========================================
+Número de documentos: 10
+
+ÍNDICES:
+- Nombre: _id_
+  Campos: _id (B-tree ascendente) 
+  Único: No
+- Nombre: nombre_1
+  Campos: nombre (B-tree ascendente) 
+  Único: No
+- Nombre: apellido1_1
+  Campos: apellido1 (B-tree ascendente) 
+  Único: No
+- Nombre: apellido2_1
+  Campos: apellido2 (B-tree ascendente) 
+  Único: No
+- Nombre: preferenciasAdopcion.tipoAnimal_1
+  Campos: preferenciasAdopcion.tipoAnimal (B-tree ascendente) 
+  Único: No
+- Nombre: preferenciasAdopcion.tamanoPreferido_1
+  Campos: preferenciasAdopcion.tamanoPreferido (B-tree ascendente) 
+  Único: No
+
+ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
+- _id | Tipo: String
+- nombre | Tipo: String
+- apellido1 | Tipo: String
+- apellido2 | Tipo: String
+- telefono | Tipo: String
+- direccion | Tipo: String
+- email | Tipo: String
+- fechaRegistro | Tipo: Date
+- preferenciasAdopcion | Tipo: Documento
+  - tipoAnimal | Tipo: String
+  - tamanoPreferido | Tipo: String
 - eliminado | Tipo: Boolean
 
 
@@ -51,49 +144,4 @@ ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
 - cif | Tipo: String
 - telefono | Tipo: String
 - correo | Tipo: String
-
-
-COLECCIÓN: adoptantes
-========================================
-Número de documentos: 10
-
-ÍNDICES:
-- Nombre: _id_
-  Campos: _id (B-tree ascendente) 
-  Único: No
-
-ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
-- _id | Tipo: String
-- nombre | Tipo: String
-- apellido1 | Tipo: String
-- apellido2 | Tipo: String
-- telefono | Tipo: String
-- direccion | Tipo: String
-- email | Tipo: String
-- fechaRegistro | Tipo: Date
-- preferenciasAdopcion | Tipo: Documento
-  - tipoAnimal | Tipo: String
-  - tamanoPreferido | Tipo: String
-- eliminado | Tipo: Boolean
-
-
-COLECCIÓN: adopciones
-========================================
-Número de documentos: 10
-
-ÍNDICES:
-- Nombre: _id_
-  Campos: _id (B-tree ascendente) 
-  Único: No
-
-ESTRUCTURA DE UN DOCUMENTO DE EJEMPLO:
-- _id | Tipo: ObjectId
-- animalId | Tipo: ObjectId
-- dniAdoptante | Tipo: String
-- fechaSolicitud | Tipo: Date
-- fechaResolucion | Tipo: Date
-- estado | Tipo: String
-- observaciones | Tipo: String
-- seguimiento | Tipo: Array
-- eliminado | Tipo: Boolean
 
