@@ -1,0 +1,10 @@
+{
+  "fechaDesde": "Jan 1, 2025, 12:00:00 AM",
+  "fechaHasta": "Dec 31, 2025, 12:00:00 AM",
+  "solicitudesResueltas": 3,
+  "aprobadas": 3,
+  "rechazadas": 0,
+  "porcentajeAprobadas": 100.0,
+  "porcentajeRechazadas": 0.0,
+  "tiempoMedioAdopcionDias": 27.0
+}

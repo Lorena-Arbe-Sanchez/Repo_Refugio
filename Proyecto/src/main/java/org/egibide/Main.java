@@ -1574,6 +1574,7 @@ public class Main {
                             && a.getFechaResolucion().before(limite))
                     .collect(Collectors.toList());
 
+            // TODO : Revisar esto (Esto cuenta animales reservados, no solicitudes pendientes. El nombre que muestras en consola es correcto si quieres contar animales.)
             long pendientes = animales.stream()
                     .filter(a -> "reservado".equalsIgnoreCase(a.getEstado()))
                     .count();

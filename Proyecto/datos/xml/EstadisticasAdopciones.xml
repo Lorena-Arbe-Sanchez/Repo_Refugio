@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<informe>
+    <fechaDesde>Wed Jan 01 00:00:00 CET 2025</fechaDesde>
+    <fechaHasta>Wed Dec 31 00:00:00 CET 2025</fechaHasta>
+    <solicitudesResueltas>3</solicitudesResueltas>
+    <aprobadas>3</aprobadas>
+    <rechazadas>0</rechazadas>
+    <porcentajeAprobadas>100.0</porcentajeAprobadas>
+    <porcentajeRechazadas>0.0</porcentajeRechazadas>
+    <tiempoMedioAdopcionDias>27.0</tiempoMedioAdopcionDias>
+</informe>
