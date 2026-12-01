@@ -360,45 +360,87 @@ public class Main {
         }
     }
 
-    // TODO : Gestionar mejor esta función
     // Búsqueda avanzada de animales
     private static void busquedaAvanzadaAnimales(Scanner sc, AnimalService service) {
 
-        try {
+        int opcion;
+
+        do {
+
             System.out.println("\n===== BÚSQUEDA AVANZADA DE ANIMALES =====");
+            System.out.println("1. Buscar por nombre");
+            System.out.println("2. Buscar por especie");
+            System.out.println("3. Buscar por raza");
+            System.out.println("4. Buscar por edad");
+            System.out.println("5. Buscar por estado");
+            System.out.println("0. Volver");
 
-            String nombre = leerOpcional(sc, "Nombre (Enter para omitir): ");
-            String especie = leerOpcional(sc, "Especie (Enter para omitir): ");
-            String raza = leerOpcional(sc, "Raza (Enter para omitir): ");
-            String estado = leerOpcional(sc, "Estado (Enter para omitir): ");
+            opcion = leerEntero(sc, "\nElige un criterio de búsqueda: ");
 
-            int edadMin = leerEntero(sc, "Edad mínima: ");
-            int edadMax = leerEntero(sc, "Edad máxima: ");
+            try {
 
-            if (edadMin < 0 || edadMax < edadMin) {
-                System.out.println("⚠️ Intervalo de edades no válido.");
-                return;
+                List<Animal> resultados = new ArrayList<>();
+
+                switch (opcion) {
+
+                    case 1:
+                        String nombre = leerTexto(sc, "Nombre: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getNombre(), nombre))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 2:
+                        String especie = leerTexto(sc, "Especie: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getEspecie(), especie))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 3:
+                        String raza = leerTexto(sc, "Raza: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getRaza(), raza))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 4:
+                        int edad = leerEdad(sc);
+                        resultados = service.listar().stream()
+                                .filter(a -> a.getEdad() != null && a.getEdad() == edad)
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 5:
+                        System.out.println("Estados: disponible, reservado, adoptado, tratamiento");
+                        String estado = leerTexto(sc, "Estado: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getEstado(), estado))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 0:
+                        break;
+
+                    default:
+                        System.out.println("⚠️ Opción no válida.");
+                        continue;
+                }
+
+                if (opcion != 0) {
+
+                    System.out.println("\nAnimales encontrados: " + resultados.size() + "\n");
+
+                    for (Animal animal : resultados) {
+                        mostrarAnimal(animal);
+                    }
+                }
+
+            } catch (Exception e) {
+                System.out.println("❌ Error en la búsqueda: " + e.getMessage());
             }
 
-            List<Animal> resultados = service.listar().stream()
-                    .filter(a -> contiene(a.getNombre(), nombre))
-                    .filter(a -> contiene(a.getEspecie(), especie))
-                    .filter(a -> contiene(a.getRaza(), raza))
-                    .filter(a -> contiene(a.getEstado(), estado))
-                    .filter(a -> a.getEdad() != null
-                            && a.getEdad() >= edadMin
-                            && a.getEdad() <= edadMax)
-                    .collect(Collectors.toList());
-
-            System.out.println("\nAnimales encontrados: " + resultados.size());
-
-            for (Animal animal : resultados) {
-                mostrarAnimal(animal);
-            }
-
-        } catch (Exception e) {
-            System.out.println("❌ Error en la búsqueda: " + e.getMessage());
-        }
+        } while (opcion != 0);
     }
 
     private static void buscarAnimal(Scanner sc, AnimalService animalService) {
@@ -634,43 +676,96 @@ public class Main {
         }
     }
 
-    // TODO : Gestionar mejor esta función
     // Búsqueda avanzada de adoptantes
     private static void busquedaAvanzadaAdoptantes(Scanner sc, AdoptanteService service) {
 
-        try {
+        int opcion;
+
+        do {
+
             System.out.println("\n===== BÚSQUEDA AVANZADA DE ADOPTANTES =====");
+            System.out.println("1. Buscar por DNI/NIE");
+            System.out.println("2. Buscar por nombre");
+            System.out.println("3. Buscar por primer apellido");
+            System.out.println("4. Buscar por segundo apellido");
+            System.out.println("5. Buscar por tipo de animal preferido");
+            System.out.println("6. Buscar por tamaño preferido");
+            System.out.println("0. Volver");
 
-            String dni = leerOpcional(sc, "DNI (Enter para omitir): ");
-            String nombre = leerOpcional(sc, "Nombre (Enter para omitir): ");
-            String apellido1 = leerOpcional(sc, "Primer apellido (Enter para omitir): ");
-            String apellido2 = leerOpcional(sc, "Segundo apellido (Enter para omitir): ");
-            String tipoAnimal = leerOpcional(sc, "Tipo de animal preferido (Enter para omitir): ");
-            String tamano = leerOpcional(sc, "Tamaño preferido (Enter para omitir): ");
+            opcion = leerEntero(sc, "\nElige un criterio de búsqueda: ");
 
-            List<Adoptante> resultados = service.listar().stream()
-                    .filter(a -> contiene(a.getDni(), dni))
-                    .filter(a -> contiene(a.getNombre(), nombre))
-                    .filter(a -> contiene(a.getApellido1(), apellido1))
-                    .filter(a -> contiene(a.getApellido2(), apellido2))
-                    .filter(a -> tipoAnimal.isBlank()
-                            || (a.getPreferenciasAdopcion() != null
-                            && contiene(a.getPreferenciasAdopcion().getString("tipoAnimal"), tipoAnimal)))
+            try {
 
-                    .filter(a -> tamano.isBlank()
-                            || (a.getPreferenciasAdopcion() != null
-                            && contiene(a.getPreferenciasAdopcion().getString("tamanoPreferido"), tamano)))
-                    .collect(Collectors.toList());
+                List<Adoptante> resultados = new ArrayList<>();
 
-            System.out.println("\nAdoptantes encontrados: " + resultados.size());
+                switch (opcion) {
 
-            for (Adoptante adoptante : resultados) {
-                mostrarAdoptante(adoptante);
+                    case 1:
+                        String dni = leerTexto(sc, "DNI/NIE: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getDni(), dni))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 2:
+                        String nombre = leerTexto(sc, "Nombre: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getNombre(), nombre))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 3:
+                        String apellido1 = leerTexto(sc, "Primer apellido: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getApellido1(), apellido1))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 4:
+                        String apellido2 = leerTexto(sc, "Segundo apellido: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getApellido2(), apellido2))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 5:
+                        String tipoAnimal = leerTexto(sc, "Tipo de animal preferido: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> a.getPreferenciasAdopcion() != null
+                                        && contiene(a.getPreferenciasAdopcion().getString("tipoAnimal"), tipoAnimal))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 6:
+                        String tamano = leerTexto(sc, "Tamaño preferido: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> a.getPreferenciasAdopcion() != null
+                                        && contiene(a.getPreferenciasAdopcion().getString("tamanoPreferido"), tamano))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 0:
+                        break;
+
+                    default:
+                        System.out.println("⚠️ Opción no válida.");
+                        continue;
+                }
+
+                if (opcion != 0) {
+
+                    System.out.println("\nAdoptantes encontrados: " + resultados.size() + "\n");
+
+                    for (Adoptante adoptante : resultados) {
+                        mostrarAdoptante(adoptante);
+                    }
+                }
+
+            } catch (Exception e) {
+                System.out.println("❌ Error en la búsqueda: " + e.getMessage());
             }
 
-        } catch (Exception e) {
-            System.out.println("❌ Error en la búsqueda: " + e.getMessage());
-        }
+        } while (opcion != 0);
     }
 
     private static void buscarAdoptante(Scanner sc, AdoptanteService adoptanteService) {
@@ -1024,61 +1119,88 @@ public class Main {
         }
     }
 
-    // TODO : Gestionar mejor esta función
     // Búsqueda avanzada de adopciones
     private static void busquedaAvanzadaAdopciones(Scanner sc, AdopcionService service,
                                                    AnimalService animalService) {
 
-        try {
+        int opcion;
+
+        do {
+
             System.out.println("\n===== BÚSQUEDA AVANZADA DE ADOPCIONES =====");
+            System.out.println("1. Buscar por animal");
+            System.out.println("2. Buscar por adoptante");
+            System.out.println("3. Buscar por fecha de solicitud");
+            System.out.println("4. Buscar por estado");
+            System.out.println("0. Volver");
 
-            String dni = leerOpcional(sc, "DNI del adoptante (Enter para omitir): ");
-            String estado = leerOpcional(sc, "Estado (Enter para omitir): ");
-            String idAnimal = leerOpcional(sc, "ID del animal (Enter para omitir): ");
+            opcion = leerEntero(sc, "\nElige un criterio de búsqueda: ");
 
-            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
-            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+            try {
 
-            if (hasta.before(desde)) {
-                System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
-                return;
-            }
+                List<Adopcion> resultados = new ArrayList<>();
 
-            Calendar calendario = Calendar.getInstance();
-            calendario.setTime(hasta);
-            calendario.add(Calendar.DAY_OF_MONTH, 1);
-            Date limite = calendario.getTime();
+                switch (opcion) {
 
-            ObjectId animalId = null;
+                    case 1:
+                        ObjectId animalId = leerObjectId(sc, "ID del animal: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> animalId.equals(a.getAnimalId()))
+                                .collect(Collectors.toList());
+                        break;
 
-            if (!idAnimal.isBlank()) {
-                if (!ObjectId.isValid(idAnimal)) {
-                    System.out.println("⚠️ El ID del animal no es válido.");
-                    return;
+                    case 2:
+                        String dni = leerTexto(sc, "DNI/NIE del adoptante: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getDniAdoptante(), dni))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 3:
+                        Date fecha = leerFecha(sc, "Fecha de solicitud (dd/MM/yyyy): ");
+
+                        Calendar calendario = Calendar.getInstance();
+                        calendario.setTime(fecha);
+                        calendario.add(Calendar.DAY_OF_MONTH, 1);
+                        Date limite = calendario.getTime();
+
+                        resultados = service.listar().stream()
+                                .filter(a -> a.getFechaSolicitud() != null
+                                        && !a.getFechaSolicitud().before(fecha)
+                                        && a.getFechaSolicitud().before(limite))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 4:
+                        System.out.println("Estados: pendiente, aprobada, rechazada");
+                        String estado = leerTexto(sc, "Estado: ");
+                        resultados = service.listar().stream()
+                                .filter(a -> contiene(a.getEstado(), estado))
+                                .collect(Collectors.toList());
+                        break;
+
+                    case 0:
+                        break;
+
+                    default:
+                        System.out.println("⚠️ Opción no válida.");
+                        continue;
                 }
-                animalId = new ObjectId(idAnimal);
+
+                if (opcion != 0) {
+
+                    System.out.println("\nAdopciones encontradas: " + resultados.size() + "\n");
+
+                    for (Adopcion adopcion : resultados) {
+                        mostrarAdopcion(adopcion, animalService);
+                    }
+                }
+
+            } catch (Exception e) {
+                System.out.println("❌ Error en la búsqueda: " + e.getMessage());
             }
 
-            final ObjectId idFiltro = animalId;
-
-            List<Adopcion> resultados = service.listar().stream()
-                    .filter(a -> contiene(a.getDniAdoptante(), dni))
-                    .filter(a -> contiene(a.getEstado(), estado))
-                    .filter(a -> idFiltro == null || idFiltro.equals(a.getAnimalId()))
-                    .filter(a -> a.getFechaSolicitud() != null
-                            && !a.getFechaSolicitud().before(desde)
-                            && a.getFechaSolicitud().before(limite))
-                    .collect(Collectors.toList());
-
-            System.out.println("\nAdopciones encontradas: " + resultados.size());
-
-            for (Adopcion adopcion : resultados) {
-                mostrarAdopcion(adopcion, animalService);
-            }
-
-        } catch (Exception e) {
-            System.out.println("❌ Error en la búsqueda: " + e.getMessage());
-        }
+        } while (opcion != 0);
     }
 
     private static void mostrarAdopcion(Adopcion adopcion, AnimalService animalService) {
@@ -1320,7 +1442,7 @@ public class Main {
             System.out.println("1. Histórico de adoptante");
             System.out.println("2. Estadísticas del refugio");
             System.out.println("3. Estadísticas de adopciones");
-            System.out.println("0. Volver al menú principal");
+            System.out.println("0. ↩️ Volver al menú principal");
 
             opcion = leerEntero(sc, "\nElige una opción: ");
 
