@@ -875,6 +875,8 @@ public class AppTest {
         }
     }
 
+    // TODO : Añadir los TESTS de 'Búsquedas avanzadas' y 'Análisis y estadísticas'
+
     // ------------------------------------------
     // MÉTODOS AUXILIARES
     // ------------------------------------------
@@ -918,7 +920,8 @@ public class AppTest {
         adoptante.setEmail("test_" + dni.toLowerCase() + "@email.com");
         adoptante.setFechaRegistro(new Date());
         adoptante.setPreferenciasAdopcion(
-                new Document("especie", "Perro")
+                new Document("tipoAnimal", "Perro")
+                        .append("tamanoPreferido", "Mediano")
         );
         adoptante.setEliminado(false);
 
