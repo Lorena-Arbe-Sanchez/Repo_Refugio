@@ -2,14 +2,14 @@
 <informe>
     <dniAdoptante>12345678Z</dniAdoptante>
     <nombre>Laura García</nombre>
-    <fechaDesde>Wed Jan 01 00:00:00 CET 2025</fechaDesde>
-    <fechaHasta>Wed Dec 31 00:00:00 CET 2025</fechaHasta>
+    <fechaDesde>2025-01-01</fechaDesde>
+    <fechaHasta>2025-12-31</fechaHasta>
     <solicitudes>
         <elemento>
-            <idAdopcion>6b0de23967db5d31d500b988</idAdopcion>
-            <animalId>6b0de23967db5d31d500b979</animalId>
-            <fechaSolicitud>Sat Feb 01 00:00:00 CET 2025</fechaSolicitud>
-            <fechaResolucion>Mon Feb 10 00:00:00 CET 2025</fechaResolucion>
+            <idAdopcion>6b100906e663584baeb22394</idAdopcion>
+            <animalId>6b100906e663584baeb22385</animalId>
+            <fechaSolicitud>2025-02-01</fechaSolicitud>
+            <fechaResolucion>2025-02-10</fechaResolucion>
             <estado>aprobada</estado>
             <observaciones>Adopción completada correctamente</observaciones>
         </elemento>

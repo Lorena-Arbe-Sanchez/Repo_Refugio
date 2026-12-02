@@ -1504,8 +1504,8 @@ public class Main {
             Map<String, Object> informe = new LinkedHashMap<>();
             informe.put("dniAdoptante", dni);
             informe.put("nombre", adoptante.getNombre() + " " + adoptante.getApellido1());
-            informe.put("fechaDesde", desde);
-            informe.put("fechaHasta", hasta);
+            informe.put("fechaDesde", formatearFecha(desde));
+            informe.put("fechaHasta", formatearFecha(hasta));
 
             List<Map<String, Object>> registros = new ArrayList<>();
 
@@ -1519,8 +1519,8 @@ public class Main {
                 Map<String, Object> registro = new LinkedHashMap<>();
                 registro.put("idAdopcion", a.getId().toString());
                 registro.put("animalId", a.getAnimalId().toString());
-                registro.put("fechaSolicitud", a.getFechaSolicitud());
-                registro.put("fechaResolucion", a.getFechaResolucion());
+                registro.put("fechaSolicitud", formatearFecha(a.getFechaSolicitud()));
+                registro.put("fechaResolucion", formatearFecha(a.getFechaResolucion()));
                 registro.put("estado", a.getEstado());
                 registro.put("observaciones", a.getObservaciones());
 
@@ -1574,8 +1574,7 @@ public class Main {
                             && a.getFechaResolucion().before(limite))
                     .collect(Collectors.toList());
 
-            // TODO : Revisar esto (Esto cuenta animales reservados, no solicitudes pendientes. El nombre que muestras en consola es correcto si quieres contar animales.)
-            long pendientes = animales.stream()
+            long animalesReservados = animales.stream()
                     .filter(a -> "reservado".equalsIgnoreCase(a.getEstado()))
                     .count();
 
@@ -1590,7 +1589,7 @@ public class Main {
             System.out.println("\nPeriodo: " + desde + " - " + hasta);
             System.out.println("Animales ingresados: " + ingresos.size());
             System.out.println("Adopciones aprobadas: " + aprobadas.size());
-            System.out.println("Animales con solicitudes pendientes: " + pendientes);
+            System.out.println("Animales reservados: " + animalesReservados);
 
             System.out.println("\n===== ESPECIES MÁS FRECUENTES =====");
 
@@ -1598,11 +1597,11 @@ public class Main {
                     System.out.println(especie + ": " + cantidad));
 
             Map<String, Object> informe = new LinkedHashMap<>();
-            informe.put("fechaDesde", desde);
-            informe.put("fechaHasta", hasta);
+            informe.put("fechaDesde", formatearFecha(desde));
+            informe.put("fechaHasta", formatearFecha(hasta));
             informe.put("animalesIngresados", ingresos.size());
             informe.put("adopcionesAprobadas", aprobadas.size());
-            informe.put("animalesConSolicitudesPendientes", pendientes);
+            informe.put("animalesReservados", animalesReservados);
             informe.put("especies", especies);
 
             Exportaciones.exportarInformeXML("EstadisticasRefugio.xml", informe);
@@ -1689,8 +1688,8 @@ public class Main {
             System.out.printf("Tiempo medio hasta la adopción: %.2f días%n", mediaDias);
 
             Map<String, Object> informe = new LinkedHashMap<>();
-            informe.put("fechaDesde", desde);
-            informe.put("fechaHasta", hasta);
+            informe.put("fechaDesde", formatearFecha(desde));
+            informe.put("fechaHasta", formatearFecha(hasta));
             informe.put("solicitudesResueltas", resueltas.size());
             informe.put("aprobadas", aprobadas);
             informe.put("rechazadas", rechazadas);
@@ -1710,14 +1709,52 @@ public class Main {
     private static void mostrarAyuda() {
 
         System.out.println("\n===== AYUDA =====");
-        System.out.println("1. Gestión de animales: administrar los animales del refugio");
-        System.out.println("2. Gestión de adoptantes: administrar las personas adoptantes");
-        System.out.println("3. Gestión de adopciones: gestionar las solicitudes de adopción");
-        System.out.println("4. Gestión del refugio: consultar y modificar sus datos");
-        System.out.println("5. Exportación: generar archivos XML y JSON");
-        System.out.println("6. Metadatos: consultar la estructura de MongoDB");
-        System.out.println("7. Búsquedas y estadísticas: consultar información de la aplicación");
-        System.out.println("0. Salir de la aplicación");
+
+        System.out.println("\n1. GESTIÓN DE ANIMALES");
+        System.out.println("- Listar todos los animales");
+        System.out.println("- Registrar nuevos animales");
+        System.out.println("- Modificar los datos de un animal");
+        System.out.println("- Dar de baja animales");
+        System.out.println("- Realizar búsquedas avanzadas por nombre, especie, raza, edad y estado");
+
+        System.out.println("\n2. GESTIÓN DE ADOPTANTES");
+        System.out.println("- Listar todos los adoptantes");
+        System.out.println("- Registrar nuevos adoptantes");
+        System.out.println("- Modificar sus datos");
+        System.out.println("- Dar de baja adoptantes");
+        System.out.println("- Realizar búsquedas avanzadas por DNI, nombre, apellidos y preferencias");
+
+        System.out.println("\n3. GESTIÓN DE ADOPCIONES");
+        System.out.println("- Consultar solicitudes de adopción");
+        System.out.println("- Crear nuevas solicitudes");
+        System.out.println("- Aprobar o rechazar solicitudes pendientes");
+        System.out.println("- Modificar observaciones y seguimiento");
+        System.out.println("- Dar de baja solicitudes rechazadas");
+        System.out.println("- Consultar solicitudes por animal, adoptante y otros criterios");
+
+        System.out.println("\n4. GESTIÓN DEL REFUGIO");
+        System.out.println("- Consultar los datos del refugio");
+        System.out.println("- Modificar sus datos");
+
+        System.out.println("\n5. EXPORTACIÓN DE DATOS");
+        System.out.println("- Exportar animales, adoptantes, adopciones y refugio");
+        System.out.println("- Generar archivos XML y JSON");
+        System.out.println("- Exportar todos los datos");
+
+        System.out.println("\n6. METADATOS MONGODB");
+        System.out.println("- Consultar información de la base de datos");
+        System.out.println("- Consultar colecciones y estructura de los documentos");
+
+        System.out.println("\n7. ANÁLISIS Y ESTADÍSTICAS");
+        System.out.println("- Consultar el histórico de solicitudes de un adoptante");
+        System.out.println("- Consultar estadísticas generales del refugio");
+        System.out.println("- Consultar estadísticas de adopciones");
+        System.out.println("- Exportar informes en XML y JSON");
+
+        System.out.println("\n0. SALIR");
+        System.out.println("- Cerrar la aplicación y la conexión con MongoDB");
+
+        System.out.println("\n================================");
     }
 
     /*
@@ -2083,5 +2120,15 @@ public class Main {
 
         System.out.print(mensaje);
         return sc.nextLine().trim();
+    }
+
+    // Formatear fechas para los informes
+    private static String formatearFecha(Date fecha) {
+
+        if (fecha == null) {
+            return null;
+        }
+
+        return new SimpleDateFormat("yyyy-MM-dd").format(fecha);
     }
 }

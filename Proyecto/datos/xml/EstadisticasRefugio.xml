@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <informe>
-    <fechaDesde>Wed Jan 01 00:00:00 CET 2025</fechaDesde>
-    <fechaHasta>Wed Dec 31 00:00:00 CET 2025</fechaHasta>
+    <fechaDesde>2025-01-01</fechaDesde>
+    <fechaHasta>2025-12-31</fechaHasta>
     <animalesIngresados>12</animalesIngresados>
     <adopcionesAprobadas>3</adopcionesAprobadas>
-    <animalesConSolicitudesPendientes>4</animalesConSolicitudesPendientes>
+    <animalesReservados>4</animalesReservados>
     <especies>
         <Conejo>2</Conejo>
         <Gato>4</Gato>

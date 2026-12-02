@@ -1,14 +1,14 @@
 {
   "dniAdoptante": "12345678Z",
   "nombre": "Laura García",
-  "fechaDesde": "Jan 1, 2025, 12:00:00 AM",
-  "fechaHasta": "Dec 31, 2025, 12:00:00 AM",
+  "fechaDesde": "2025-01-01",
+  "fechaHasta": "2025-12-31",
   "solicitudes": [
     {
-      "idAdopcion": "6b0de23967db5d31d500b988",
-      "animalId": "6b0de23967db5d31d500b979",
-      "fechaSolicitud": "Feb 1, 2025, 12:00:00 AM",
-      "fechaResolucion": "Feb 10, 2025, 12:00:00 AM",
+      "idAdopcion": "6b100906e663584baeb22394",
+      "animalId": "6b100906e663584baeb22385",
+      "fechaSolicitud": "2025-02-01",
+      "fechaResolucion": "2025-02-10",
       "estado": "aprobada",
       "observaciones": "Adopción completada correctamente"
     }
