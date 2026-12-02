@@ -8,8 +8,6 @@ import org.egibide.services.AdopcionService;
 import org.egibide.services.AdoptanteService;
 import org.egibide.services.AnimalService;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -30,7 +28,7 @@ public class Busquedas {
             System.out.println("5. Buscar por estado");
             System.out.println("0. Volver");
 
-            opcion = leerEntero(sc, "\nElige un criterio de búsqueda: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige un criterio de búsqueda: ");
 
             try {
 
@@ -39,28 +37,28 @@ public class Busquedas {
                 switch (opcion) {
 
                     case 1:
-                        String nombre = leerTexto(sc, "Nombre: ");
+                        String nombre = FuncionesAuxiliares.leerTexto(sc, "Nombre: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getNombre(), nombre))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getNombre(), nombre))
                                 .collect(Collectors.toList());
                         break;
 
                     case 2:
-                        String especie = leerTexto(sc, "Especie: ");
+                        String especie = FuncionesAuxiliares.leerTexto(sc, "Especie: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getEspecie(), especie))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getEspecie(), especie))
                                 .collect(Collectors.toList());
                         break;
 
                     case 3:
-                        String raza = leerTexto(sc, "Raza: ");
+                        String raza = FuncionesAuxiliares.leerTexto(sc, "Raza: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getRaza(), raza))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getRaza(), raza))
                                 .collect(Collectors.toList());
                         break;
 
                     case 4:
-                        int edad = leerEdad(sc);
+                        int edad = FuncionesAuxiliares.leerEdad(sc);
                         resultados = service.listar().stream()
                                 .filter(a -> a.getEdad() != null && a.getEdad() == edad)
                                 .collect(Collectors.toList());
@@ -68,9 +66,9 @@ public class Busquedas {
 
                     case 5:
                         System.out.println("Estados: disponible, reservado, adoptado, tratamiento");
-                        String estado = leerTexto(sc, "Estado: ");
+                        String estado = FuncionesAuxiliares.leerTexto(sc, "Estado: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getEstado(), estado))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getEstado(), estado))
                                 .collect(Collectors.toList());
                         break;
 
@@ -87,7 +85,7 @@ public class Busquedas {
                     System.out.println("\nAnimales encontrados: " + resultados.size() + "\n");
 
                     for (Animal animal : resultados) {
-                        mostrarAnimal(animal);
+                        FuncionesAuxiliares.mostrarAnimal(animal);
                     }
                 }
 
@@ -114,7 +112,7 @@ public class Busquedas {
             System.out.println("6. Buscar por tamaño preferido");
             System.out.println("0. Volver");
 
-            opcion = leerEntero(sc, "\nElige un criterio de búsqueda: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige un criterio de búsqueda: ");
 
             try {
 
@@ -123,46 +121,46 @@ public class Busquedas {
                 switch (opcion) {
 
                     case 1:
-                        String dni = leerTexto(sc, "DNI/NIE: ");
+                        String dni = FuncionesAuxiliares.leerTexto(sc, "DNI/NIE: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getDni(), dni))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getDni(), dni))
                                 .collect(Collectors.toList());
                         break;
 
                     case 2:
-                        String nombre = leerTexto(sc, "Nombre: ");
+                        String nombre = FuncionesAuxiliares.leerTexto(sc, "Nombre: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getNombre(), nombre))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getNombre(), nombre))
                                 .collect(Collectors.toList());
                         break;
 
                     case 3:
-                        String apellido1 = leerTexto(sc, "Primer apellido: ");
+                        String apellido1 = FuncionesAuxiliares.leerTexto(sc, "Primer apellido: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getApellido1(), apellido1))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getApellido1(), apellido1))
                                 .collect(Collectors.toList());
                         break;
 
                     case 4:
-                        String apellido2 = leerTexto(sc, "Segundo apellido: ");
+                        String apellido2 = FuncionesAuxiliares.leerTexto(sc, "Segundo apellido: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getApellido2(), apellido2))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getApellido2(), apellido2))
                                 .collect(Collectors.toList());
                         break;
 
                     case 5:
-                        String tipoAnimal = leerTexto(sc, "Tipo de animal preferido: ");
+                        String tipoAnimal = FuncionesAuxiliares.leerTexto(sc, "Tipo de animal preferido: ");
                         resultados = service.listar().stream()
                                 .filter(a -> a.getPreferenciasAdopcion() != null
-                                        && contiene(a.getPreferenciasAdopcion().getString("tipoAnimal"), tipoAnimal))
+                                        && FuncionesAuxiliares.contiene(a.getPreferenciasAdopcion().getString("tipoAnimal"), tipoAnimal))
                                 .collect(Collectors.toList());
                         break;
 
                     case 6:
-                        String tamano = leerTexto(sc, "Tamaño preferido: ");
+                        String tamano = FuncionesAuxiliares.leerTexto(sc, "Tamaño preferido: ");
                         resultados = service.listar().stream()
                                 .filter(a -> a.getPreferenciasAdopcion() != null
-                                        && contiene(a.getPreferenciasAdopcion().getString("tamanoPreferido"), tamano))
+                                        && FuncionesAuxiliares.contiene(a.getPreferenciasAdopcion().getString("tamanoPreferido"), tamano))
                                 .collect(Collectors.toList());
                         break;
 
@@ -179,7 +177,7 @@ public class Busquedas {
                     System.out.println("\nAdoptantes encontrados: " + resultados.size() + "\n");
 
                     for (Adoptante adoptante : resultados) {
-                        mostrarAdoptante(adoptante);
+                        FuncionesAuxiliares.mostrarAdoptante(adoptante);
                     }
                 }
 
@@ -205,7 +203,7 @@ public class Busquedas {
             System.out.println("4. Buscar por estado");
             System.out.println("0. Volver");
 
-            opcion = leerEntero(sc, "\nElige un criterio de búsqueda: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige un criterio de búsqueda: ");
 
             try {
 
@@ -214,21 +212,21 @@ public class Busquedas {
                 switch (opcion) {
 
                     case 1:
-                        ObjectId animalId = leerObjectId(sc, "ID del animal: ");
+                        ObjectId animalId = FuncionesAuxiliares.leerObjectId(sc, "ID del animal: ");
                         resultados = service.listar().stream()
                                 .filter(a -> animalId.equals(a.getAnimalId()))
                                 .collect(Collectors.toList());
                         break;
 
                     case 2:
-                        String dni = leerTexto(sc, "DNI/NIE del adoptante: ");
+                        String dni = FuncionesAuxiliares.leerTexto(sc, "DNI/NIE del adoptante: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getDniAdoptante(), dni))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getDniAdoptante(), dni))
                                 .collect(Collectors.toList());
                         break;
 
                     case 3:
-                        Date fecha = leerFecha(sc, "Fecha de solicitud (dd/MM/yyyy): ");
+                        Date fecha = FuncionesAuxiliares.leerFecha(sc, "Fecha de solicitud (dd/MM/yyyy): ");
 
                         Calendar calendario = Calendar.getInstance();
                         calendario.setTime(fecha);
@@ -244,9 +242,9 @@ public class Busquedas {
 
                     case 4:
                         System.out.println("Estados: pendiente, aprobada, rechazada");
-                        String estado = leerTexto(sc, "Estado: ");
+                        String estado = FuncionesAuxiliares.leerTexto(sc, "Estado: ");
                         resultados = service.listar().stream()
-                                .filter(a -> contiene(a.getEstado(), estado))
+                                .filter(a -> FuncionesAuxiliares.contiene(a.getEstado(), estado))
                                 .collect(Collectors.toList());
                         break;
 
@@ -263,7 +261,7 @@ public class Busquedas {
                     System.out.println("\nAdopciones encontradas: " + resultados.size() + "\n");
 
                     for (Adopcion adopcion : resultados) {
-                        mostrarAdopcion(adopcion, animalService);
+                        FuncionesAuxiliares.mostrarAdopcion(adopcion, animalService);
                     }
                 }
 
@@ -282,7 +280,7 @@ public class Busquedas {
         try {
             System.out.println("\n===== HISTÓRICO DE ADOPTANTE =====");
 
-            String dni = leerDni(sc, "DNI del adoptante: ");
+            String dni = FuncionesAuxiliares.leerDni(sc, "DNI del adoptante: ");
             Adoptante adoptante = adoptanteService.buscarPorDni(dni);
 
             if (adoptante == null) {
@@ -290,8 +288,8 @@ public class Busquedas {
                 return;
             }
 
-            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
-            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+            Date desde = FuncionesAuxiliares.leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = FuncionesAuxiliares.leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
 
             if (hasta.before(desde)) {
                 System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
@@ -313,8 +311,8 @@ public class Busquedas {
             Map<String, Object> informe = new LinkedHashMap<>();
             informe.put("dniAdoptante", dni);
             informe.put("nombre", adoptante.getNombre() + " " + adoptante.getApellido1());
-            informe.put("fechaDesde", formatearFecha(desde));
-            informe.put("fechaHasta", formatearFecha(hasta));
+            informe.put("fechaDesde", FuncionesAuxiliares.formatearFecha(desde));
+            informe.put("fechaHasta", FuncionesAuxiliares.formatearFecha(hasta));
 
             List<Map<String, Object>> registros = new ArrayList<>();
 
@@ -323,13 +321,13 @@ public class Busquedas {
             System.out.println("Solicitudes encontradas: " + resultados.size());
 
             for (Adopcion a : resultados) {
-                mostrarAdopcion(a, animalService);
+                FuncionesAuxiliares.mostrarAdopcion(a, animalService);
 
                 Map<String, Object> registro = new LinkedHashMap<>();
                 registro.put("idAdopcion", a.getId().toString());
                 registro.put("animalId", a.getAnimalId().toString());
-                registro.put("fechaSolicitud", formatearFecha(a.getFechaSolicitud()));
-                registro.put("fechaResolucion", formatearFecha(a.getFechaResolucion()));
+                registro.put("fechaSolicitud", FuncionesAuxiliares.formatearFecha(a.getFechaSolicitud()));
+                registro.put("fechaResolucion", FuncionesAuxiliares.formatearFecha(a.getFechaResolucion()));
                 registro.put("estado", a.getEstado());
                 registro.put("observaciones", a.getObservaciones());
 
@@ -354,8 +352,8 @@ public class Busquedas {
         try {
             System.out.println("\n===== ESTADÍSTICAS DEL REFUGIO =====");
 
-            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
-            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+            Date desde = FuncionesAuxiliares.leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = FuncionesAuxiliares.leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
 
             if (hasta.before(desde)) {
                 System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
@@ -383,8 +381,13 @@ public class Busquedas {
                             && a.getFechaResolucion().before(limite))
                     .collect(Collectors.toList());
 
-            long animalesReservados = animales.stream()
-                    .filter(a -> "reservado".equalsIgnoreCase(a.getEstado()))
+            // TODO : Repasar esto
+            long animalesConSolicitudes = adopcionService.listar().stream()
+                    .filter(adopcion -> adopcion.getFechaSolicitud() != null)
+                    .filter(adopcion -> !adopcion.getFechaSolicitud().before(desde)
+                            && adopcion.getFechaSolicitud().before(hastaExclusivo))
+                    .map(Adopcion::getAnimalId)
+                    .distinct()
                     .count();
 
             Map<String, Long> especies = ingresos.stream()
@@ -395,10 +398,12 @@ public class Busquedas {
                             Collectors.counting()
                     ));
 
-            System.out.println("\nPeriodo: " + desde + " - " + hasta);
+            System.out.println("\nPeriodo: " +
+                    FuncionesAuxiliares.formatearFecha(desde) + " - " +
+                    FuncionesAuxiliares.formatearFecha(hasta));
             System.out.println("Animales ingresados: " + ingresos.size());
             System.out.println("Adopciones aprobadas: " + aprobadas.size());
-            System.out.println("Animales reservados: " + animalesReservados);
+            System.out.println("Animales con solicitudes de adopción en el periodo: " + animalesConSolicitudes);
 
             System.out.println("\n===== ESPECIES MÁS FRECUENTES =====");
 
@@ -406,11 +411,11 @@ public class Busquedas {
                     System.out.println(especie + ": " + cantidad));
 
             Map<String, Object> informe = new LinkedHashMap<>();
-            informe.put("fechaDesde", formatearFecha(desde));
-            informe.put("fechaHasta", formatearFecha(hasta));
+            informe.put("fechaDesde", FuncionesAuxiliares.formatearFecha(desde));
+            informe.put("fechaHasta", FuncionesAuxiliares.formatearFecha(hasta));
             informe.put("animalesIngresados", ingresos.size());
             informe.put("adopcionesAprobadas", aprobadas.size());
-            informe.put("animalesReservados", animalesReservados);
+            informe.put("animalesReservados", animalesConSolicitudes);
             informe.put("especies", especies);
 
             Exportaciones.exportarInformeXML("EstadisticasRefugio.xml", informe);
@@ -428,8 +433,8 @@ public class Busquedas {
         try {
             System.out.println("\n===== ESTADÍSTICAS DE ADOPCIONES =====");
 
-            Date desde = leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
-            Date hasta = leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
+            Date desde = FuncionesAuxiliares.leerFecha(sc, "Fecha inicial (dd/MM/yyyy): ");
+            Date hasta = FuncionesAuxiliares.leerFecha(sc, "Fecha final (dd/MM/yyyy): ");
 
             if (hasta.before(desde)) {
                 System.out.println("⚠️ La fecha final no puede ser anterior a la inicial.");
@@ -497,8 +502,8 @@ public class Busquedas {
             System.out.printf("Tiempo medio hasta la adopción: %.2f días%n", mediaDias);
 
             Map<String, Object> informe = new LinkedHashMap<>();
-            informe.put("fechaDesde", formatearFecha(desde));
-            informe.put("fechaHasta", formatearFecha(hasta));
+            informe.put("fechaDesde", FuncionesAuxiliares.formatearFecha(desde));
+            informe.put("fechaHasta", FuncionesAuxiliares.formatearFecha(hasta));
             informe.put("solicitudesResueltas", resueltas.size());
             informe.put("aprobadas", aprobadas);
             informe.put("rechazadas", rechazadas);
@@ -512,218 +517,5 @@ public class Busquedas {
         } catch (Exception e) {
             System.out.println("❌ Error al calcular las estadísticas: " + e.getMessage());
         }
-    }
-
-    // TODO : Como están tambn en el Main --> Ponerlas en un fichero independiente (y usarlas aquí y en el Main)
-
-    private static void mostrarAnimal(Animal animal) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-
-        System.out.println("ID: " + animal.getId());
-        System.out.println("Nombre: " + animal.getNombre());
-        System.out.println("Especie: " + animal.getEspecie());
-        System.out.println("Raza: " + animal.getRaza());
-        System.out.println("Edad: " + animal.getEdad());
-        System.out.println("Sexo: " + animal.getSexo());
-        System.out.println("Descripción: " + animal.getDescripcion());
-
-        if (animal.getFechaIngreso() != null) {
-            System.out.println("Fecha de ingreso: " +
-                    formato.format(animal.getFechaIngreso()));
-        }
-
-        System.out.println("Estado: " + animal.getEstado());
-        System.out.println("------------------------------");
-    }
-
-    private static void mostrarAdoptante(Adoptante adoptante) {
-
-        System.out.println("DNI: " + adoptante.getDni());
-        System.out.println("Nombre: " + adoptante.getNombre());
-        System.out.println("Primer apellido: " + adoptante.getApellido1());
-        System.out.println("Segundo apellido: " + adoptante.getApellido2());
-        System.out.println("Teléfono: " + adoptante.getTelefono());
-        System.out.println("Dirección: " + adoptante.getDireccion());
-        System.out.println("Correo: " + adoptante.getEmail());
-
-        if (adoptante.getFechaRegistro() != null) {
-            System.out.println("Fecha de registro: " +
-                    new SimpleDateFormat("dd/MM/yyyy").format(adoptante.getFechaRegistro()));
-        }
-
-        System.out.println("Preferencias: " + adoptante.getPreferenciasAdopcion());
-        System.out.println("------------------------------");
-    }
-
-    private static void mostrarAdopcion(Adopcion adopcion, AnimalService animalService) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-
-        System.out.println("ID de adopción: " + adopcion.getId());
-
-        Animal animal = animalService.buscarPorId(adopcion.getAnimalId());
-
-        if (animal != null) {
-            System.out.println("=== DATOS DEL ANIMAL: ===");
-            System.out.println("ID ~ Nombre ~ Especie ~ Raza");
-            System.out.println(animal.getId() + " ~ " +
-                    animal.getNombre() + " ~ " +
-                    animal.getEspecie() + " ~ " +
-                    animal.getRaza());
-        } else {
-            System.out.println("ID del animal: " + adopcion.getAnimalId());
-        }
-
-        System.out.println("DNI del adoptante: " + adopcion.getDniAdoptante());
-
-        if (adopcion.getFechaSolicitud() != null) {
-            System.out.println("Fecha de solicitud: " +
-                    formato.format(adopcion.getFechaSolicitud()));
-        }
-
-        if (adopcion.getFechaResolucion() != null) {
-            System.out.println("Fecha de resolución: " +
-                    formato.format(adopcion.getFechaResolucion()));
-        }
-
-        System.out.println("Estado: " + adopcion.getEstado());
-        System.out.println("Observaciones: " + adopcion.getObservaciones());
-        System.out.println("------------------------------");
-    }
-
-    // TODO : Tambn están en el Main
-
-    /*
-    FUNCIONES AUXILIARES
-     */
-
-    // Leer un número entero
-    private static int leerEntero(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            try {
-                return Integer.parseInt(sc.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("❌ Error: debes introducir un número entero válido.");
-            }
-        }
-    }
-
-    // Leer una edad igual o mayor que 0
-    private static Integer leerEdad(Scanner sc) {
-
-        while (true) {
-
-            int edad = leerEntero(sc, "Edad: ");
-
-            if (edad >= 0) {
-                return edad;
-            }
-
-            System.out.println("❌ Error: la edad no puede ser negativa.");
-        }
-    }
-
-    // Leer un texto obligatorio
-    private static String leerTexto(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String texto = sc.nextLine().trim();
-
-            if (!texto.isEmpty()) {
-                return texto;
-            }
-
-            System.out.println("❌ Error: este campo no puede estar vacío.");
-        }
-    }
-
-    // Leer y validar un DNI
-    private static String leerDni(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-            String dni = sc.nextLine();
-
-            try {
-                return Validaciones.validarDni(dni);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    // Leer un ObjectId válido de MongoDB
-    private static ObjectId leerObjectId(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String texto = sc.nextLine().trim();
-
-            try {
-                return new ObjectId(texto);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ Error: introduce un ID de MongoDB válido.");
-            }
-        }
-    }
-
-    // Leer una fecha válida
-    private static Date leerFecha(Scanner sc, String mensaje) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false);
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String texto = sc.nextLine().trim();
-
-            try {
-                if (!texto.matches("\\d{2}/\\d{2}/\\d{4}")) {
-                    System.out.println("❌ Error: introduce una fecha válida con formato 'dd/MM/yyyy'.");
-                    continue;
-                }
-
-                Date fecha = formato.parse(texto);
-                Validaciones.validarFecha(fecha, "La fecha");
-                return fecha;
-            } catch (ParseException | IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    // Comprobar si un texto contiene el criterio de búsqueda
-    private static boolean contiene(String valor, String criterio) {
-
-        if (criterio == null || criterio.isBlank()) {
-            return true;
-        }
-
-        return valor != null &&
-                valor.toLowerCase(Locale.ROOT)
-                        .contains(criterio.toLowerCase(Locale.ROOT));
-    }
-
-    // Formatear fechas para los informes
-    private static String formatearFecha(Date fecha) {
-
-        if (fecha == null) {
-            return null;
-        }
-
-        return new SimpleDateFormat("yyyy-MM-dd").format(fecha);
     }
 }

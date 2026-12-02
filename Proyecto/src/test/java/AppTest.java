@@ -878,6 +878,18 @@ public class AppTest {
     // TODO : Añadir los TESTS de 'Búsquedas avanzadas' y 'Análisis y estadísticas'
 
     // ------------------------------------------
+    // PRUEBAS DE BÚSQUEDAS AVANZADAS
+    // ------------------------------------------
+
+    // todo
+
+    // ------------------------------------------
+    // PRUEBAS DE ANÁLISIS Y ESTADÍSTICAS
+    // ------------------------------------------
+
+    // todo
+
+    // ------------------------------------------
     // MÉTODOS AUXILIARES
     // ------------------------------------------
 

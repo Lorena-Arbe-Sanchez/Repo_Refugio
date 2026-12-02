@@ -12,7 +12,6 @@ import org.egibide.services.AnimalService;
 import org.egibide.services.RefugioService;
 import org.egibide.utils.*;
 
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -67,7 +66,7 @@ public class Main {
                 System.out.println("8. Ayuda");
                 System.out.println("0. Salir");
 
-                opcion = leerEntero(sc, "\nElige una opción: ");
+                opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
                 switch (opcion) {
 
@@ -128,6 +127,7 @@ public class Main {
         }
     }
 
+    // TODO : Intentar unificar esta función con la de "mostrarRefuio" ya q prácticamente sacan lo mismo a parte del color y tal
     private static void mostrarDatosRefugio(RefugioService refugioService) {
 
         System.out.println(COLOR_AZUL + "\n\n========== DATOS DEL REFUGIO ==========");
@@ -172,7 +172,7 @@ public class Main {
             System.out.println("5. Búsquedas avanzadas");
             System.out.println("0. ↩️ Volver al menú principal");
 
-            opcion = leerEntero(sc, "\nElige una opción: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
             switch (opcion) {
 
@@ -218,11 +218,10 @@ public class Main {
         System.out.println("\n===== LISTADO DE ANIMALES =====");
 
         for (Animal animal : animales) {
-            mostrarAnimal(animal);
+            FuncionesAuxiliares.mostrarAnimal(animal);
         }
     }
 
-    // TODO : En las funciones de crear (en la de "Crear solicitud de adopción" ya está implementado) hay q mostrar el ID del objeto recién creado para poder buscarlo luego
     private static void crearAnimal(Scanner sc, AnimalService animalService) {
 
         try {
@@ -231,13 +230,13 @@ public class Main {
 
             System.out.println("\n===== ALTA DE ANIMAL =====");
 
-            animal.setNombre(leerTexto(sc, "Nombre: "));
-            animal.setEspecie(leerTexto(sc, "Especie: "));
-            animal.setRaza(leerTexto(sc, "Raza: "));
-            animal.setEdad(leerEdad(sc));
-            animal.setSexo(leerSexo(sc));
-            animal.setDescripcion(leerTexto(sc, "Descripción: "));
-            animal.setFechaIngreso(leerFecha(sc, "Fecha de ingreso (dd/MM/yyyy): "));
+            animal.setNombre(FuncionesAuxiliares.leerTexto(sc, "Nombre: "));
+            animal.setEspecie(FuncionesAuxiliares.leerTexto(sc, "Especie: "));
+            animal.setRaza(FuncionesAuxiliares.leerTexto(sc, "Raza: "));
+            animal.setEdad(FuncionesAuxiliares.leerEdad(sc));
+            animal.setSexo(FuncionesAuxiliares.leerSexo(sc));
+            animal.setDescripcion(FuncionesAuxiliares.leerTexto(sc, "Descripción: "));
+            animal.setFechaIngreso(FuncionesAuxiliares.leerFecha(sc, "Fecha de ingreso (dd/MM/yyyy): "));
 
             // El servicio asigna el estado disponible por defecto
             animal.setHistorialMedico(new java.util.ArrayList<>());
@@ -263,7 +262,7 @@ public class Main {
                 return;
             }
 
-            ObjectId id = leerObjectId(sc, "Introduce el ID del animal: ");
+            ObjectId id = FuncionesAuxiliares.leerObjectId(sc, "Introduce el ID del animal: ");
 
             Animal animal = animalService.buscarPorId(id);
 
@@ -273,15 +272,15 @@ public class Main {
             }
 
             System.out.println("\nIntroduce los nuevos datos (pulsa Enter para mantener el valor actual):");
-            animal.setNombre(leerTextoActual(sc, "Nombre (" + animal.getNombre() + "): ", animal.getNombre()));
-            animal.setEspecie(leerTextoActual(sc,
+            animal.setNombre(FuncionesAuxiliares.leerTextoActual(sc, "Nombre (" + animal.getNombre() + "): ", animal.getNombre()));
+            animal.setEspecie(FuncionesAuxiliares.leerTextoActual(sc,
                     "Especie (" + animal.getEspecie() + "): ", animal.getEspecie()));
-            animal.setRaza(leerTextoActual(sc, "Raza (" + animal.getRaza() + "): ", animal.getRaza()));
-            animal.setEdad(leerEdadActual(sc, animal.getEdad()));
-            animal.setSexo(leerSexoActual(sc, animal.getSexo()));
-            animal.setDescripcion(leerTextoActual(sc,
+            animal.setRaza(FuncionesAuxiliares.leerTextoActual(sc, "Raza (" + animal.getRaza() + "): ", animal.getRaza()));
+            animal.setEdad(FuncionesAuxiliares.leerEdadActual(sc, animal.getEdad()));
+            animal.setSexo(FuncionesAuxiliares.leerSexoActual(sc, animal.getSexo()));
+            animal.setDescripcion(FuncionesAuxiliares.leerTextoActual(sc,
                     "Descripción (" + animal.getDescripcion() + "): ", animal.getDescripcion()));
-            animal.setFechaIngreso(leerFechaActual(sc, animal.getFechaIngreso()));
+            animal.setFechaIngreso(FuncionesAuxiliares.leerFechaActual(sc, animal.getFechaIngreso()));
 
             if (animalService.actualizar(animal)) {
                 System.out.println("\n✅ Animal modificado correctamente.");
@@ -328,7 +327,7 @@ public class Main {
 
             System.out.println("\n===== DAR DE BAJA UN ANIMAL =====");
 
-            ObjectId id = leerObjectId(sc, "Introduce el ID del animal: ");
+            ObjectId id = FuncionesAuxiliares.leerObjectId(sc, "Introduce el ID del animal: ");
 
             Animal animal = animalService.buscarPorId(id);
 
@@ -337,9 +336,9 @@ public class Main {
                 return;
             }
 
-            mostrarAnimal(animal);
+            FuncionesAuxiliares.mostrarAnimal(animal);
 
-            if (leerConfirmacion(sc, "\n¿Quieres dar de baja este animal? (s/n): ")) {
+            if (FuncionesAuxiliares.leerConfirmacion(sc, "\n¿Quieres dar de baja este animal? (s/n): ")) {
 
                 if (animalService.darDeBaja(id)) {
                     System.out.println("\n✅ Animal dado de baja correctamente.");
@@ -354,27 +353,6 @@ public class Main {
         } catch (Exception e) {
             System.out.println("\n❌ Error. No se ha podido dar de baja el animal: " + e.getMessage());
         }
-    }
-
-    private static void mostrarAnimal(Animal animal) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-
-        System.out.println("ID: " + animal.getId());
-        System.out.println("Nombre: " + animal.getNombre());
-        System.out.println("Especie: " + animal.getEspecie());
-        System.out.println("Raza: " + animal.getRaza());
-        System.out.println("Edad: " + animal.getEdad());
-        System.out.println("Sexo: " + animal.getSexo());
-        System.out.println("Descripción: " + animal.getDescripcion());
-
-        if (animal.getFechaIngreso() != null) {
-            System.out.println("Fecha de ingreso: " +
-                    formato.format(animal.getFechaIngreso()));
-        }
-
-        System.out.println("Estado: " + animal.getEstado());
-        System.out.println("------------------------------");
     }
 
     // Menú de adoptantes
@@ -392,7 +370,7 @@ public class Main {
             System.out.println("5. Búsquedas avanzadas");
             System.out.println("0. ↩️ Volver al menú principal");
 
-            opcion = leerEntero(sc, "\nElige una opción: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
             switch (opcion) {
 
@@ -438,7 +416,7 @@ public class Main {
         System.out.println("\n===== LISTADO DE ADOPTANTES =====");
 
         for (Adoptante adoptante : adoptantes) {
-            mostrarAdoptante(adoptante);
+            FuncionesAuxiliares.mostrarAdoptante(adoptante);
         }
     }
 
@@ -450,16 +428,16 @@ public class Main {
 
             System.out.println("\n===== REGISTRAR ADOPTANTE =====");
 
-            adoptante.setDni(leerDni(sc, "DNI: "));
-            adoptante.setNombre(leerTexto(sc, "Nombre: "));
-            adoptante.setApellido1(leerTexto(sc, "Primer apellido: "));
-            adoptante.setApellido2(leerTexto(sc, "Segundo apellido: "));
-            adoptante.setTelefono(leerTelefono(sc));
-            adoptante.setDireccion(leerTexto(sc, "Dirección: "));
-            adoptante.setEmail(leerEmail(sc));
+            adoptante.setDni(FuncionesAuxiliares.leerDni(sc, "DNI: "));
+            adoptante.setNombre(FuncionesAuxiliares.leerTexto(sc, "Nombre: "));
+            adoptante.setApellido1(FuncionesAuxiliares.leerTexto(sc, "Primer apellido: "));
+            adoptante.setApellido2(FuncionesAuxiliares.leerTexto(sc, "Segundo apellido: "));
+            adoptante.setTelefono(FuncionesAuxiliares.leerTelefono(sc));
+            adoptante.setDireccion(FuncionesAuxiliares.leerTexto(sc, "Dirección: "));
+            adoptante.setEmail(FuncionesAuxiliares.leerEmail(sc));
 
-            String tipoAnimal = leerTexto(sc, "Tipo de animal preferido: ");
-            String tamanoPreferido = leerTexto(sc, "Tamaño preferido: ");
+            String tipoAnimal = FuncionesAuxiliares.leerTexto(sc, "Tipo de animal preferido: ");
+            String tamanoPreferido = FuncionesAuxiliares.leerTexto(sc, "Tamaño preferido: ");
 
             Document preferencias = new Document()
                     .append("tipoAnimal", tipoAnimal)
@@ -482,7 +460,7 @@ public class Main {
 
             System.out.println("\n===== MODIFICAR ADOPTANTE =====");
 
-            String dni = leerDni(sc, "Introduce el DNI del adoptante: ");
+            String dni = FuncionesAuxiliares.leerDni(sc, "Introduce el DNI del adoptante: ");
 
             Adoptante adoptante = adoptanteService.buscarPorDni(dni);
 
@@ -493,29 +471,29 @@ public class Main {
 
             System.out.println("\nIntroduce los nuevos datos (pulsa Enter para mantener el valor actual):");
 
-            adoptante.setNombre(leerTextoActual(sc,
+            adoptante.setNombre(FuncionesAuxiliares.leerTextoActual(sc,
                     "Nombre (" + adoptante.getNombre() + "): ", adoptante.getNombre()));
 
-            adoptante.setApellido1(leerTextoActual(sc,
+            adoptante.setApellido1(FuncionesAuxiliares.leerTextoActual(sc,
                     "Primer apellido (" + adoptante.getApellido1() + "): ", adoptante.getApellido1()));
 
-            adoptante.setApellido2(leerTextoActual(sc,
+            adoptante.setApellido2(FuncionesAuxiliares.leerTextoActual(sc,
                     "Segundo apellido (" + adoptante.getApellido2() + "): ", adoptante.getApellido2()));
 
-            adoptante.setTelefono(leerTelefonoActual(sc, adoptante.getTelefono()));
+            adoptante.setTelefono(FuncionesAuxiliares.leerTelefonoActual(sc, adoptante.getTelefono()));
 
-            adoptante.setDireccion(leerTextoActual(sc,
+            adoptante.setDireccion(FuncionesAuxiliares.leerTextoActual(sc,
                     "Dirección (" + adoptante.getDireccion() + "): ", adoptante.getDireccion()));
 
-            adoptante.setEmail(leerEmailActual(sc, adoptante.getEmail()));
+            adoptante.setEmail(FuncionesAuxiliares.leerEmailActual(sc, adoptante.getEmail()));
 
             Document preferencias = adoptante.getPreferenciasAdopcion();
 
-            String tipoAnimal = leerTextoActual(sc,
+            String tipoAnimal = FuncionesAuxiliares.leerTextoActual(sc,
                     "Tipo de animal preferido (" + preferencias.getString("tipoAnimal") + "): ",
                     preferencias.getString("tipoAnimal"));
 
-            String tamanoPreferido = leerTextoActual(sc,
+            String tamanoPreferido = FuncionesAuxiliares.leerTextoActual(sc,
                     "Tamaño preferido (" + preferencias.getString("tamanoPreferido") + "): ",
                     preferencias.getString("tamanoPreferido"));
 
@@ -540,7 +518,7 @@ public class Main {
 
             System.out.println("\n===== DAR DE BAJA ADOPTANTE =====");
 
-            String dni = leerDni(sc, "Introduce el DNI del adoptante: ");
+            String dni = FuncionesAuxiliares.leerDni(sc, "Introduce el DNI del adoptante: ");
 
             Adoptante adoptante = adoptanteService.buscarPorDni(dni);
 
@@ -549,9 +527,9 @@ public class Main {
                 return;
             }
 
-            mostrarAdoptante(adoptante);
+            FuncionesAuxiliares.mostrarAdoptante(adoptante);
 
-            if (leerConfirmacion(sc, "\n¿Quieres dar de baja este adoptante? (s/n): ")) {
+            if (FuncionesAuxiliares.leerConfirmacion(sc, "\n¿Quieres dar de baja este adoptante? (s/n): ")) {
 
                 if (adoptanteService.darDeBaja(dni)) {
                     System.out.println("\n✅ Adoptante dado de baja correctamente.");
@@ -566,25 +544,6 @@ public class Main {
         } catch (Exception e) {
             System.out.println("\n❌ No se ha podido dar de baja el adoptante: " + e.getMessage());
         }
-    }
-
-    private static void mostrarAdoptante(Adoptante adoptante) {
-
-        System.out.println("DNI: " + adoptante.getDni());
-        System.out.println("Nombre: " + adoptante.getNombre());
-        System.out.println("Primer apellido: " + adoptante.getApellido1());
-        System.out.println("Segundo apellido: " + adoptante.getApellido2());
-        System.out.println("Teléfono: " + adoptante.getTelefono());
-        System.out.println("Dirección: " + adoptante.getDireccion());
-        System.out.println("Correo: " + adoptante.getEmail());
-
-        if (adoptante.getFechaRegistro() != null) {
-            System.out.println("Fecha de registro: " +
-                    new SimpleDateFormat("dd/MM/yyyy").format(adoptante.getFechaRegistro()));
-        }
-
-        System.out.println("Preferencias: " + adoptante.getPreferenciasAdopcion());
-        System.out.println("------------------------------");
     }
 
     // Menú de adopciones
@@ -604,7 +563,7 @@ public class Main {
             System.out.println("7. Búsquedas avanzadas");
             System.out.println("0. ↩️ Volver al menú principal");
 
-            opcion = leerEntero(sc, "\nElige una opción: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
             switch (opcion) {
 
@@ -658,7 +617,7 @@ public class Main {
         System.out.println("\n===== LISTADO DE ADOPCIONES =====");
 
         for (Adopcion adopcion : adopciones) {
-            mostrarAdopcion(adopcion, animalService);
+            FuncionesAuxiliares.mostrarAdopcion(adopcion, animalService);
         }
     }
 
@@ -670,8 +629,8 @@ public class Main {
 
             System.out.println("\n===== NUEVA SOLICITUD DE ADOPCIÓN =====");
 
-            adopcion.setAnimalId(leerObjectId(sc, "ID del animal: "));
-            adopcion.setDniAdoptante(leerDni(sc, "DNI del adoptante: "));
+            adopcion.setAnimalId(FuncionesAuxiliares.leerObjectId(sc, "ID del animal: "));
+            adopcion.setDniAdoptante(FuncionesAuxiliares.leerDni(sc, "DNI del adoptante: "));
 
             System.out.print("Observaciones: ");
             adopcion.setObservaciones(sc.nextLine().trim());
@@ -695,7 +654,7 @@ public class Main {
 
             System.out.println("\n===== APROBAR SOLICITUD =====");
 
-            ObjectId id = leerObjectId(sc, "ID de la adopción: ");
+            ObjectId id = FuncionesAuxiliares.leerObjectId(sc, "ID de la adopción: ");
 
             Adopcion adopcion = adopcionService.buscarPorId(id);
 
@@ -704,9 +663,9 @@ public class Main {
                 return;
             }
 
-            mostrarAdopcion(adopcion, animalService);
+            FuncionesAuxiliares.mostrarAdopcion(adopcion, animalService);
 
-            if (leerConfirmacion(sc, "\n¿Quieres aprobar esta solicitud? (s/n): ")) {
+            if (FuncionesAuxiliares.leerConfirmacion(sc, "\n¿Quieres aprobar esta solicitud? (s/n): ")) {
 
                 if (adopcionService.aprobar(id)) {
                     System.out.println("\n✅ Solicitud aprobada correctamente.");
@@ -731,7 +690,7 @@ public class Main {
 
             System.out.println("\n===== RECHAZAR SOLICITUD =====");
 
-            ObjectId id = leerObjectId(sc, "ID de la adopción: ");
+            ObjectId id = FuncionesAuxiliares.leerObjectId(sc, "ID de la adopción: ");
 
             Adopcion adopcion = adopcionService.buscarPorId(id);
 
@@ -740,9 +699,9 @@ public class Main {
                 return;
             }
 
-            mostrarAdopcion(adopcion, animalService);
+            FuncionesAuxiliares.mostrarAdopcion(adopcion, animalService);
 
-            if (leerConfirmacion(sc, "\n¿Quieres rechazar esta solicitud? (s/n): ")) {
+            if (FuncionesAuxiliares.leerConfirmacion(sc, "\n¿Quieres rechazar esta solicitud? (s/n): ")) {
 
                 if (adopcionService.rechazar(id)) {
                     System.out.println("\n✅ Solicitud rechazada correctamente.");
@@ -767,7 +726,7 @@ public class Main {
 
             System.out.println("\n===== MODIFICAR OBSERVACIONES =====");
 
-            ObjectId id = leerObjectId(sc, "ID de la adopción: ");
+            ObjectId id = FuncionesAuxiliares.leerObjectId(sc, "ID de la adopción: ");
 
             Adopcion adopcion = adopcionService.buscarPorId(id);
 
@@ -776,7 +735,7 @@ public class Main {
                 return;
             }
 
-            mostrarAdopcion(adopcion, animalService);
+            FuncionesAuxiliares.mostrarAdopcion(adopcion, animalService);
 
             System.out.print("\nNuevas observaciones: ");
             adopcion.setObservaciones(sc.nextLine().trim());
@@ -799,7 +758,7 @@ public class Main {
 
             System.out.println("\n===== DAR DE BAJA UNA ADOPCIÓN =====");
 
-            ObjectId id = leerObjectId(sc, "ID de la adopción: ");
+            ObjectId id = FuncionesAuxiliares.leerObjectId(sc, "ID de la adopción: ");
 
             Adopcion adopcion = adopcionService.buscarPorId(id);
 
@@ -808,9 +767,9 @@ public class Main {
                 return;
             }
 
-            mostrarAdopcion(adopcion, animalService);
+            FuncionesAuxiliares.mostrarAdopcion(adopcion, animalService);
 
-            if (leerConfirmacion(sc, "\n¿Quieres dar de baja esta solicitud? (s/n): ")) {
+            if (FuncionesAuxiliares.leerConfirmacion(sc, "\n¿Quieres dar de baja esta solicitud? (s/n): ")) {
 
                 if (adopcionService.darDeBaja(id)) {
                     System.out.println("\n✅ Solicitud dada de baja correctamente.");
@@ -827,42 +786,6 @@ public class Main {
         }
     }
 
-    private static void mostrarAdopcion(Adopcion adopcion, AnimalService animalService) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-
-        System.out.println("ID de adopción: " + adopcion.getId());
-
-        Animal animal = animalService.buscarPorId(adopcion.getAnimalId());
-
-        if (animal != null) {
-            System.out.println("=== DATOS DEL ANIMAL: ===");
-            System.out.println("ID ~ Nombre ~ Especie ~ Raza");
-            System.out.println(animal.getId() + " ~ " +
-                    animal.getNombre() + " ~ " +
-                    animal.getEspecie() + " ~ " +
-                    animal.getRaza());
-        } else {
-            System.out.println("ID del animal: " + adopcion.getAnimalId());
-        }
-
-        System.out.println("DNI del adoptante: " + adopcion.getDniAdoptante());
-
-        if (adopcion.getFechaSolicitud() != null) {
-            System.out.println("Fecha de solicitud: " +
-                    formato.format(adopcion.getFechaSolicitud()));
-        }
-
-        if (adopcion.getFechaResolucion() != null) {
-            System.out.println("Fecha de resolución: " +
-                    formato.format(adopcion.getFechaResolucion()));
-        }
-
-        System.out.println("Estado: " + adopcion.getEstado());
-        System.out.println("Observaciones: " + adopcion.getObservaciones());
-        System.out.println("------------------------------");
-    }
-
     // Menú del refugio
     private static void menuRefugio(Scanner sc, RefugioService refugioService) {
 
@@ -875,7 +798,7 @@ public class Main {
             System.out.println("2. Modificar datos del refugio");
             System.out.println("0. ↩️ Volver al menú principal");
 
-            opcion = leerEntero(sc, "\nElige una opción: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
             switch (opcion) {
 
@@ -930,22 +853,22 @@ public class Main {
 
             System.out.println("\nIntroduce los nuevos datos (pulsa Enter para mantener el valor actual):");
 
-            refugio.setNombre(leerTextoActual(sc,
+            refugio.setNombre(FuncionesAuxiliares.leerTextoActual(sc,
                     "Nombre (" + refugio.getNombre() + "): ", refugio.getNombre()));
 
-            refugio.setRazonSocial(leerTextoActual(sc,
+            refugio.setRazonSocial(FuncionesAuxiliares.leerTextoActual(sc,
                     "Razón social (" + refugio.getRazonSocial() + "): ", refugio.getRazonSocial()));
 
-            refugio.setFechaApertura(leerFechaActual(sc, refugio.getFechaApertura()));
+            refugio.setFechaApertura(FuncionesAuxiliares.leerFechaActual(sc, refugio.getFechaApertura()));
 
-            refugio.setDireccion(leerTextoActual(sc,
+            refugio.setDireccion(FuncionesAuxiliares.leerTextoActual(sc,
                     "Dirección (" + refugio.getDireccion() + "): ", refugio.getDireccion()));
 
-            refugio.setCif(leerCifActual(sc, refugio.getCif()));
+            refugio.setCif(FuncionesAuxiliares.leerCifActual(sc, refugio.getCif()));
 
-            refugio.setTelefono(leerTelefonoActual(sc, refugio.getTelefono()));
+            refugio.setTelefono(FuncionesAuxiliares.leerTelefonoActual(sc, refugio.getTelefono()));
 
-            refugio.setCorreo(leerEmailActual(sc, refugio.getCorreo()));
+            refugio.setCorreo(FuncionesAuxiliares.leerEmailActual(sc, refugio.getCorreo()));
 
             refugioService.guardar(refugio);
 
@@ -998,7 +921,7 @@ public class Main {
             System.out.println("11. Exportar todo a XML y JSON");
             System.out.println("0. ↩️ Volver al menú principal");
 
-            opcion = leerEntero(sc, "\nElige una opción: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
             switch (opcion) {
 
@@ -1068,7 +991,7 @@ public class Main {
             System.out.println("3. Estadísticas de adopciones");
             System.out.println("0. ↩️ Volver al menú principal");
 
-            opcion = leerEntero(sc, "\nElige una opción: ");
+            opcion = FuncionesAuxiliares.leerEntero(sc, "\nElige una opción: ");
 
             switch (opcion) {
                 case 1:
@@ -1139,351 +1062,5 @@ public class Main {
         System.out.println("- Cerrar la aplicación y la conexión con MongoDB");
 
         System.out.println("\n================================");
-    }
-
-    /*
-    FUNCIONES AUXILIARES
-     */
-
-    // Leer un número entero
-    private static int leerEntero(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            try {
-                return Integer.parseInt(sc.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("❌ Error: debes introducir un número entero válido.");
-            }
-        }
-    }
-
-    // Leer una edad igual o mayor que 0
-    private static Integer leerEdad(Scanner sc) {
-
-        while (true) {
-
-            int edad = leerEntero(sc, "Edad: ");
-
-            if (edad >= 0) {
-                return edad;
-            }
-
-            System.out.println("❌ Error: la edad no puede ser negativa.");
-        }
-    }
-
-    // Leer un texto obligatorio
-    private static String leerTexto(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String texto = sc.nextLine().trim();
-
-            if (!texto.isEmpty()) {
-                return texto;
-            }
-
-            System.out.println("❌ Error: este campo no puede estar vacío.");
-        }
-    }
-
-    // Leer y validar un DNI
-    private static String leerDni(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-            String dni = sc.nextLine();
-
-            try {
-                return Validaciones.validarDni(dni);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    // Leer y validar un teléfono
-    private static String leerTelefono(Scanner sc) {
-
-        while (true) {
-
-            System.out.print("Teléfono: ");
-            String telefono = sc.nextLine();
-
-            try {
-                return Validaciones.validarTelefono(telefono);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    // Leer y validar un correo electrónico
-    private static String leerEmail(Scanner sc) {
-
-        while (true) {
-
-            System.out.print("Correo electrónico: ");
-            String email = sc.nextLine();
-
-            try {
-                return Validaciones.validarEmail(email);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    // Leer un ObjectId válido de MongoDB
-    private static ObjectId leerObjectId(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String texto = sc.nextLine().trim();
-
-            try {
-                return new ObjectId(texto);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ Error: introduce un ID de MongoDB válido.");
-            }
-        }
-    }
-
-    // Leer una fecha válida
-    private static Date leerFecha(Scanner sc, String mensaje) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false);
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String texto = sc.nextLine().trim();
-
-            try {
-                if (!texto.matches("\\d{2}/\\d{2}/\\d{4}")) {
-                    System.out.println("❌ Error: introduce una fecha válida con formato 'dd/MM/yyyy'.");
-                    continue;
-                }
-
-                Date fecha = formato.parse(texto);
-                Validaciones.validarFecha(fecha, "La fecha");
-                return fecha;
-            } catch (ParseException | IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    // Leer una confirmación (s/n)
-    private static boolean leerConfirmacion(Scanner sc, String mensaje) {
-
-        while (true) {
-
-            System.out.print(mensaje);
-
-            String respuesta = sc.nextLine().trim();
-
-            if (respuesta.equalsIgnoreCase("s")) {
-                return true;
-            }
-
-            if (respuesta.equalsIgnoreCase("n")) {
-                return false;
-            }
-
-            System.out.println("❌ Error: responde 's' o 'n'.");
-        }
-    }
-
-    // Leer y normalizar el sexo del animal
-    private static String leerSexo(Scanner sc) {
-
-        while (true) {
-
-            System.out.print("Sexo (macho/hembra/desconocido): ");
-
-            String sexo = sc.nextLine().trim();
-
-            if (sexo.equalsIgnoreCase("macho")) {
-                return "Macho";
-            }
-
-            if (sexo.equalsIgnoreCase("hembra")) {
-                return "Hembra";
-            }
-
-            if (sexo.equalsIgnoreCase("desconocido")) {
-                return "Desconocido";
-            }
-
-            System.out.println("❌ Error: introduce 'macho', 'hembra' o 'desconocido'.");
-        }
-    }
-
-    // Leer un texto y mantener el valor actual si se pulsa Enter
-    private static String leerTextoActual(Scanner sc, String mensaje, String valorActual) {
-
-        System.out.print(mensaje);
-
-        String texto = sc.nextLine().trim();
-
-        if (texto.isEmpty()) {
-            return valorActual;
-        }
-
-        return texto;
-    }
-
-    private static Integer leerEdadActual(Scanner sc, Integer edadActual) {
-
-        while (true) {
-
-            System.out.print("Edad (" + edadActual + "): ");
-
-            String texto = sc.nextLine().trim();
-
-            if (texto.isEmpty()) {
-                return edadActual;
-            }
-
-            try {
-
-                int edad = Integer.parseInt(texto);
-
-                if (edad >= 0) {
-                    return edad;
-                }
-
-                System.out.println("❌ Error: la edad no puede ser negativa.");
-
-            } catch (NumberFormatException e) {
-                System.out.println("❌ Error: debes introducir un número entero válido.");
-            }
-        }
-    }
-
-    private static String leerSexoActual(Scanner sc, String sexoActual) {
-
-        while (true) {
-
-            System.out.print("Sexo (" + sexoActual + ") (macho/hembra/desconocido): ");
-
-            String sexo = sc.nextLine().trim();
-
-            if (sexo.isEmpty()) {
-                return sexoActual;
-            }
-
-            if (sexo.equalsIgnoreCase("macho")) {
-                return "Macho";
-            }
-
-            if (sexo.equalsIgnoreCase("hembra")) {
-                return "Hembra";
-            }
-
-            if (sexo.equalsIgnoreCase("desconocido")) {
-                return "Desconocido";
-            }
-
-            System.out.println("❌ Error: introduce 'macho', 'hembra' o 'desconocido'.");
-        }
-    }
-
-    private static Date leerFechaActual(Scanner sc, Date fechaActual) {
-
-        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy");
-        formato.setLenient(false);
-
-        while (true) {
-
-            System.out.print("Fecha de ingreso (" + formato.format(fechaActual) + "): ");
-
-            String texto = sc.nextLine().trim();
-
-            if (texto.isEmpty()) {
-                return fechaActual;
-            }
-
-            try {
-                if (!texto.matches("\\d{2}/\\d{2}/\\d{4}")) {
-                    System.out.println("❌ Error: introduce una fecha válida con formato 'dd/MM/yyyy'.");
-                    continue;
-                }
-
-                Date fecha = formato.parse(texto);
-                Validaciones.validarFecha(fecha, "La fecha");
-                return fecha;
-            } catch (ParseException | IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    private static String leerTelefonoActual(Scanner sc, String telefonoActual) {
-
-        while (true) {
-
-            System.out.print("Teléfono (" + telefonoActual + "): ");
-            String telefono = sc.nextLine().trim();
-
-            if (telefono.isEmpty()) {
-                return telefonoActual;
-            }
-
-            try {
-                return Validaciones.validarTelefono(telefono);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    private static String leerEmailActual(Scanner sc, String emailActual) {
-
-        while (true) {
-
-            System.out.print("Correo electrónico (" + emailActual + "): ");
-            String email = sc.nextLine().trim();
-
-            if (email.isEmpty()) {
-                return emailActual;
-            }
-
-            try {
-                return Validaciones.validarEmail(email);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
-    }
-
-    private static String leerCifActual(Scanner sc, String cifActual) {
-
-        while (true) {
-
-            System.out.print("CIF (" + cifActual + "): ");
-            String cif = sc.nextLine().trim();
-
-            if (cif.isEmpty()) {
-                return cifActual;
-            }
-
-            try {
-                return Validaciones.validarCif(cif);
-            } catch (IllegalArgumentException e) {
-                System.out.println("❌ " + e.getMessage());
-            }
-        }
     }
 }
