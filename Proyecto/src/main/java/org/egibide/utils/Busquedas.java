@@ -381,11 +381,10 @@ public class Busquedas {
                             && a.getFechaResolucion().before(limite))
                     .collect(Collectors.toList());
 
-            // TODO : Repasar esto
-            long animalesConSolicitudes = adopcionService.listar().stream()
+            long animalesConSolicitudesEnPeriodo = adopciones.stream()
                     .filter(adopcion -> adopcion.getFechaSolicitud() != null)
                     .filter(adopcion -> !adopcion.getFechaSolicitud().before(desde)
-                            && adopcion.getFechaSolicitud().before(hastaExclusivo))
+                            && adopcion.getFechaSolicitud().before(limite))
                     .map(Adopcion::getAnimalId)
                     .distinct()
                     .count();
@@ -403,7 +402,7 @@ public class Busquedas {
                     FuncionesAuxiliares.formatearFecha(hasta));
             System.out.println("Animales ingresados: " + ingresos.size());
             System.out.println("Adopciones aprobadas: " + aprobadas.size());
-            System.out.println("Animales con solicitudes de adopción en el periodo: " + animalesConSolicitudes);
+            System.out.println("Animales con solicitudes de adopción en el periodo: " + animalesConSolicitudesEnPeriodo);
 
             System.out.println("\n===== ESPECIES MÁS FRECUENTES =====");
 
@@ -415,7 +414,7 @@ public class Busquedas {
             informe.put("fechaHasta", FuncionesAuxiliares.formatearFecha(hasta));
             informe.put("animalesIngresados", ingresos.size());
             informe.put("adopcionesAprobadas", aprobadas.size());
-            informe.put("animalesReservados", animalesConSolicitudes);
+            informe.put("animalesReservados", animalesConSolicitudesEnPeriodo);
             informe.put("especies", especies);
 
             Exportaciones.exportarInformeXML("EstadisticasRefugio.xml", informe);

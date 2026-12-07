@@ -14,21 +14,23 @@ import org.egibide.services.AdopcionService;
 import org.egibide.services.AdoptanteService;
 import org.egibide.services.AnimalService;
 import org.egibide.services.RefugioService;
-import org.egibide.utils.DatabaseConnection;
-import org.egibide.utils.Exportaciones;
-import org.egibide.utils.Metadatos;
-import org.egibide.utils.Validaciones;
+import org.egibide.utils.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Scanner;
 import java.util.stream.Stream;
 
 import static com.mongodb.client.model.Filters.*;
@@ -875,19 +877,193 @@ public class AppTest {
         }
     }
 
-    // TODO : Añadir los TESTS de 'Búsquedas avanzadas' y 'Análisis y estadísticas'
-
     // ------------------------------------------
     // PRUEBAS DE BÚSQUEDAS AVANZADAS
     // ------------------------------------------
 
-    // todo
+    @Test
+    public void testBusquedaAvanzadaAnimales() {
+
+        AnimalService servicio = new AnimalService();
+
+        Animal animal = crearAnimal("TEST_BUSQUEDA_ANIMAL");
+        servicio.crear(animal);
+
+        String entrada = "1\nTEST_BUSQUEDA_ANIMAL\n0\n";
+
+        String salida = capturarSalida(() ->
+                Busquedas.busquedaAvanzadaAnimales(
+                        new Scanner(entrada), servicio
+                )
+        );
+
+        assertTrue(salida.contains("Animales encontrados: 1"));
+        assertTrue(salida.contains("TEST_BUSQUEDA_ANIMAL"));
+    }
+
+    @Test
+    public void testBusquedaAvanzadaAdoptantes() {
+
+        AdoptanteService servicio = new AdoptanteService();
+
+        Adoptante adoptante = crearAdoptante(TEST_DNIS.get(0));
+        servicio.crear(adoptante);
+
+        String entrada = "1\n" + TEST_DNIS.get(0) + "\n0\n";
+
+        String salida = capturarSalida(() ->
+                Busquedas.busquedaAvanzadaAdoptantes(
+                        new Scanner(entrada), servicio
+                )
+        );
+
+        assertTrue(salida.contains("Adoptantes encontrados: 1"));
+        assertTrue(salida.contains(TEST_DNIS.get(0)));
+    }
+
+    @Test
+    public void testBusquedaAvanzadaAdopciones() {
+
+        AnimalService animalService = new AnimalService();
+        AdoptanteService adoptanteService = new AdoptanteService();
+        AdopcionService adopcionService = new AdopcionService();
+
+        Animal animal = crearAnimal("TEST_BUSQUEDA_ADOPCION");
+        animalService.crear(animal);
+
+        Adoptante adoptante = crearAdoptante(TEST_DNIS.get(1));
+        adoptanteService.crear(adoptante);
+
+        Adopcion adopcion = crearAdopcion(animal, adoptante);
+        adopcionService.crear(adopcion);
+
+        String entrada = "1\n" + animal.getId() + "\n0\n";
+
+        String salida = capturarSalida(() ->
+                Busquedas.busquedaAvanzadaAdopciones(
+                        new Scanner(entrada), adopcionService, animalService
+                )
+        );
+
+        assertTrue(salida.contains("Adopciones encontradas: 1"));
+        assertTrue(salida.contains(TEST_DNIS.get(1)));
+    }
 
     // ------------------------------------------
     // PRUEBAS DE ANÁLISIS Y ESTADÍSTICAS
     // ------------------------------------------
 
-    // todo
+    @Test
+    public void testHistoricoAdoptante() {
+
+        AnimalService animalService = new AnimalService();
+        AdoptanteService adoptanteService = new AdoptanteService();
+        AdopcionService adopcionService = new AdopcionService();
+
+        Animal animal = crearAnimal("TEST_HISTORICO");
+        animalService.crear(animal);
+
+        Adoptante adoptante = crearAdoptante(TEST_DNIS.get(2));
+        adoptanteService.crear(adoptante);
+
+        Adopcion adopcion = crearAdopcion(animal, adoptante);
+        adopcionService.crear(adopcion);
+
+        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
+        String entrada = TEST_DNIS.get(2) + "\n01/01/2000\n" + hoy + "\n";
+
+        String salida = capturarSalida(() ->
+                Busquedas.historicoAdoptante(
+                        new Scanner(entrada),
+                        adoptanteService,
+                        adopcionService,
+                        animalService
+                )
+        );
+
+        assertTrue(salida.contains("Solicitudes encontradas: 1"));
+        assertTrue(salida.contains(TEST_DNIS.get(2)));
+    }
+
+    @Test
+    public void testEstadisticasRefugio() {
+
+        AnimalService animalService = new AnimalService();
+        AdoptanteService adoptanteService = new AdoptanteService();
+        AdopcionService adopcionService = new AdopcionService();
+
+        Animal animal = crearAnimal("TEST_ESTADISTICAS_REFUGIO");
+        animalService.crear(animal);
+
+        Adoptante adoptante = crearAdoptante(TEST_DNIS.get(3));
+        adoptanteService.crear(adoptante);
+
+        Adopcion adopcion = crearAdopcion(animal, adoptante);
+        adopcionService.crear(adopcion);
+
+        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
+        String entrada = "01/01/2000\n" + hoy + "\n";
+
+        String salida = capturarSalida(() ->
+                Busquedas.estadisticasRefugio(
+                        new Scanner(entrada),
+                        animalService,
+                        adopcionService
+                )
+        );
+
+        assertTrue(salida.contains("Animales ingresados: 1"));
+        assertTrue(salida.contains("Adopciones aprobadas: 0"));
+        assertTrue(salida.contains("Animales con solicitudes de adopción en el periodo: 1"));
+        assertTrue(salida.contains("Perro: 1"));
+    }
+
+    @Test
+    public void testEstadisticasAdopciones() {
+
+        AnimalService animalService = new AnimalService();
+        AdoptanteService adoptanteService = new AdoptanteService();
+        AdopcionService adopcionService = new AdopcionService();
+
+        // Crear y aprobar una adopción
+        Animal animal1 = crearAnimal("TEST_ESTADISTICAS_APROBADA");
+        animalService.crear(animal1);
+
+        Adoptante adoptante1 = crearAdoptante(TEST_DNIS.get(4));
+        adoptanteService.crear(adoptante1);
+
+        Adopcion aprobada = crearAdopcion(animal1, adoptante1);
+        adopcionService.crear(aprobada);
+        adopcionService.aprobar(aprobada.getId());
+
+        // Crear y rechazar otra adopción
+        Animal animal2 = crearAnimal("TEST_ESTADISTICAS_RECHAZADA");
+        animalService.crear(animal2);
+
+        Adoptante adoptante2 = crearAdoptante(TEST_DNIS.get(5));
+        adoptanteService.crear(adoptante2);
+
+        Adopcion rechazada = crearAdopcion(animal2, adoptante2);
+        adopcionService.crear(rechazada);
+        adopcionService.rechazar(rechazada.getId());
+
+        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
+        String entrada = "01/01/2000\n" + hoy + "\n";
+
+        String salida = capturarSalida(() ->
+                Busquedas.estadisticasAdopciones(
+                        new Scanner(entrada),
+                        animalService,
+                        adopcionService
+                )
+        );
+
+        assertTrue(salida.contains("Solicitudes resueltas: 2"));
+        assertTrue(salida.contains("Aprobadas: 1"));
+        assertTrue(salida.contains("Rechazadas: 1"));
+        assertTrue(salida.contains("Porcentaje aprobadas: 50,00%")
+                || salida.contains("Porcentaje aprobadas: 50.00%"));
+    }
 
     // ------------------------------------------
     // MÉTODOS AUXILIARES
@@ -995,5 +1171,23 @@ public class AppTest {
         }
 
         return false;
+    }
+
+    // Capturar la salida de consola de una operación
+    private String capturarSalida(Runnable operacion) {
+
+        PrintStream salidaOriginal = System.out;
+        ByteArrayOutputStream salida = new ByteArrayOutputStream();
+
+        try (PrintStream captura = new PrintStream(salida, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(captura);
+            operacion.run();
+
+        } finally {
+            System.setOut(salidaOriginal);
+        }
+
+        return salida.toString(StandardCharsets.UTF_8);
     }
 }
