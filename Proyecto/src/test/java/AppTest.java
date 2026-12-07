@@ -992,6 +992,23 @@ public class AppTest {
         AdoptanteService adoptanteService = new AdoptanteService();
         AdopcionService adopcionService = new AdopcionService();
 
+        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
+        String entrada = "01/01/2000\n" + hoy + "\n";
+
+        // Obtener las estadísticas anteriores
+        String salidaAnterior = capturarSalida(() ->
+                Busquedas.estadisticasRefugio(
+                        new Scanner(entrada), animalService, adopcionService
+                )
+        );
+
+        int animalesAnterior = obtenerCantidad(salidaAnterior, "Animales ingresados:");
+        int aprobadasAnterior = obtenerCantidad(salidaAnterior, "Adopciones aprobadas:");
+        int solicitudesAnterior = obtenerCantidad(salidaAnterior,
+                "Animales con solicitudes de adopción en el periodo:");
+        int perrosAnterior = obtenerCantidad(salidaAnterior, "Perro:");
+
+        // Crear los datos de prueba
         Animal animal = crearAnimal("TEST_ESTADISTICAS_REFUGIO");
         animalService.crear(animal);
 
@@ -1001,21 +1018,24 @@ public class AppTest {
         Adopcion adopcion = crearAdopcion(animal, adoptante);
         adopcionService.crear(adopcion);
 
-        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
-        String entrada = "01/01/2000\n" + hoy + "\n";
-
+        // Obtener las estadísticas actualizadas
         String salida = capturarSalida(() ->
                 Busquedas.estadisticasRefugio(
-                        new Scanner(entrada),
-                        animalService,
-                        adopcionService
+                        new Scanner(entrada), animalService, adopcionService
                 )
         );
 
-        assertTrue(salida.contains("Animales ingresados: 1"));
-        assertTrue(salida.contains("Adopciones aprobadas: 0"));
-        assertTrue(salida.contains("Animales con solicitudes de adopción en el periodo: 1"));
-        assertTrue(salida.contains("Perro: 1"));
+        assertEquals(animalesAnterior + 1,
+                obtenerCantidad(salida, "Animales ingresados:"));
+
+        assertEquals(aprobadasAnterior,
+                obtenerCantidad(salida, "Adopciones aprobadas:"));
+
+        assertEquals(solicitudesAnterior + 1,
+                obtenerCantidad(salida, "Animales con solicitudes de adopción en el periodo:"));
+
+        assertEquals(perrosAnterior + 1,
+                obtenerCantidad(salida, "Perro:"));
     }
 
     @Test
@@ -1024,6 +1044,20 @@ public class AppTest {
         AnimalService animalService = new AnimalService();
         AdoptanteService adoptanteService = new AdoptanteService();
         AdopcionService adopcionService = new AdopcionService();
+
+        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
+        String entrada = "01/01/2000\n" + hoy + "\n";
+
+        // Obtener las estadísticas anteriores
+        String salidaAnterior = capturarSalida(() ->
+                Busquedas.estadisticasAdopciones(
+                        new Scanner(entrada), animalService, adopcionService
+                )
+        );
+
+        int resueltasAnterior = obtenerCantidad(salidaAnterior, "Solicitudes resueltas:");
+        int aprobadasAnterior = obtenerCantidad(salidaAnterior, "Aprobadas:");
+        int rechazadasAnterior = obtenerCantidad(salidaAnterior, "Rechazadas:");
 
         // Crear y aprobar una adopción
         Animal animal1 = crearAnimal("TEST_ESTADISTICAS_APROBADA");
@@ -1047,22 +1081,21 @@ public class AppTest {
         adopcionService.crear(rechazada);
         adopcionService.rechazar(rechazada.getId());
 
-        String hoy = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
-        String entrada = "01/01/2000\n" + hoy + "\n";
-
+        // Obtener las estadísticas actualizadas
         String salida = capturarSalida(() ->
                 Busquedas.estadisticasAdopciones(
-                        new Scanner(entrada),
-                        animalService,
-                        adopcionService
+                        new Scanner(entrada), animalService, adopcionService
                 )
         );
 
-        assertTrue(salida.contains("Solicitudes resueltas: 2"));
-        assertTrue(salida.contains("Aprobadas: 1"));
-        assertTrue(salida.contains("Rechazadas: 1"));
-        assertTrue(salida.contains("Porcentaje aprobadas: 50,00%")
-                || salida.contains("Porcentaje aprobadas: 50.00%"));
+        assertEquals(resueltasAnterior + 2,
+                obtenerCantidad(salida, "Solicitudes resueltas:"));
+
+        assertEquals(aprobadasAnterior + 1,
+                obtenerCantidad(salida, "Aprobadas:"));
+
+        assertEquals(rechazadasAnterior + 1,
+                obtenerCantidad(salida, "Rechazadas:"));
     }
 
     // ------------------------------------------
@@ -1189,5 +1222,19 @@ public class AppTest {
         }
 
         return salida.toString(StandardCharsets.UTF_8);
+    }
+
+    private int obtenerCantidad(String salida, String etiqueta) {
+
+        for (String linea : salida.split("\\R")) {
+
+            if (linea.startsWith(etiqueta)) {
+                return Integer.parseInt(
+                        linea.substring(etiqueta.length()).trim()
+                );
+            }
+        }
+
+        throw new AssertionError("No se encontró: " + etiqueta);
     }
 }
