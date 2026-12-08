@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox spacing="25"
+      xmlns="http://javafx.com/javafx/20"
+      xmlns:fx="http://javafx.com/fxml/1"
+      styleClass="page">
+
+    <Label text="Panel principal" styleClass="page-title"/>
+    <Label text="Bienvenida/o al sistema de gestión del refugio."
+           styleClass="page-description"/>
+
+    <HBox spacing="20">
+        <VBox styleClass="dashboard-card">
+            <Label text="Animales" styleClass="card-title"/>
+            <Label text="Consulta y gestiona los animales del refugio."
+                   styleClass="card-description"/>
+        </VBox>
+
+        <VBox styleClass="dashboard-card">
+            <Label text="Adoptantes" styleClass="card-title"/>
+            <Label text="Gestiona los datos de los adoptantes."
+                   styleClass="card-description"/>
+        </VBox>
+
+        <VBox styleClass="dashboard-card">
+            <Label text="Adopciones" styleClass="card-title"/>
+            <Label text="Consulta y tramita las solicitudes."
+                   styleClass="card-description"/>
+        </VBox>
+    </HBox>
+
+</VBox>

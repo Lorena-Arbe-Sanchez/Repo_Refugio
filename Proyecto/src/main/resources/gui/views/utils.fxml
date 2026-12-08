@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox spacing="25"
+      xmlns="http://javafx.com/javafx/20"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.egibide.gui.controllers.UtilsController"
+      styleClass="page">
+
+    <Label text="Utilidades" styleClass="page-title"/>
+
+    <VBox spacing="10" styleClass="dashboard-card">
+        <Label text="Exportación de datos" styleClass="card-title"/>
+        <Label text="Exporta las colecciones y los informes en XML o JSON."
+               styleClass="card-description"/>
+        <HBox spacing="10">
+            <Button text="Exportar XML" styleClass="primary-button"/>
+            <Button text="Exportar JSON" styleClass="primary-button"/>
+            <Button text="Exportar todo" styleClass="secondary-button"/>
+        </HBox>
+    </VBox>
+
+    <VBox spacing="10" styleClass="dashboard-card">
+        <Label text="Metadatos de MongoDB" styleClass="card-title"/>
+        <Button text="Consultar metadatos" styleClass="secondary-button"/>
+        <Button text="Exportar metadatos" styleClass="secondary-button"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="dashboard-card">
+        <Label text="Estadísticas e informes" styleClass="card-title"/>
+        <Button text="Estadísticas del refugio" styleClass="secondary-button"/>
+        <Button text="Estadísticas de adopciones" styleClass="secondary-button"/>
+    </VBox>
+
+</VBox>

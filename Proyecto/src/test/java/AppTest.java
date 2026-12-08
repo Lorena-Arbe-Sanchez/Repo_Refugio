@@ -792,6 +792,138 @@ public class AppTest {
         );
     }
 
+    @Test
+    public void testValidacionesAdicionales() {
+
+        // DNI
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarDni(null)
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarDni(" ")
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarDni("1234567Z")
+        );
+
+        assertEquals("12345678Z",
+                Validaciones.validarDni(" 12345678z "));
+
+        // Teléfono
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarTelefono(null)
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarTelefono("512345678")
+        );
+
+        assertEquals("+34612345678",
+                Validaciones.validarTelefono("+34612345678"));
+
+        assertEquals("612345678",
+                Validaciones.validarTelefono("612 345 678"));
+
+        // Email
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarEmail(null)
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarEmail("usuario@")
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarEmail("a".repeat(250) + "@email.com")
+        );
+
+        assertEquals("test@email.com",
+                Validaciones.validarEmail(" TEST@EMAIL.COM "));
+
+        // CIF
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarCif(null)
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarCif("123456789")
+        );
+
+        // Fechas
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarFecha(null, "Fecha")
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarFecha(
+                        new Date(System.currentTimeMillis() + 86400000),
+                        "Fecha"
+                )
+        );
+
+        assertDoesNotThrow(() ->
+                Validaciones.validarFecha(new Date(), "Fecha")
+        );
+
+        // Textos
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarTexto(null, "Nombre")
+        );
+
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarTexto(" ", "Nombre")
+        );
+
+        // Longitudes
+        assertThrows(IllegalArgumentException.class, () ->
+                Validaciones.validarLongitud("123456", "Nombre", 5)
+        );
+
+        assertDoesNotThrow(() ->
+                Validaciones.validarLongitud("12345", "Nombre", 5)
+        );
+    }
+
+    @Test
+    public void testFuncionesAuxiliares() {
+
+        // Edad: rechaza negativos y acepta 0
+        assertEquals(0, FuncionesAuxiliares.leerEdad(
+                new Scanner("-1\n0\n")
+        ));
+
+        // Texto: rechaza vacío
+        assertEquals("Perro", FuncionesAuxiliares.leerTexto(
+                new Scanner("\nPerro\n"), "Nombre: "
+        ));
+
+        // ObjectId: rechaza uno incorrecto
+        ObjectId id = new ObjectId();
+
+        assertEquals(id, FuncionesAuxiliares.leerObjectId(
+                new Scanner("incorrecto\n" + id + "\n"), "ID: "
+        ));
+
+        // Confirmación
+        assertTrue(FuncionesAuxiliares.leerConfirmacion(
+                new Scanner("x\ns\n"), "¿Continuar? "
+        ));
+
+        assertFalse(FuncionesAuxiliares.leerConfirmacion(
+                new Scanner("n\n"), "¿Continuar? "
+        ));
+
+        // Contiene
+        assertTrue(FuncionesAuxiliares.contiene("Perro", "per"));
+        assertTrue(FuncionesAuxiliares.contiene("Perro", ""));
+        assertFalse(FuncionesAuxiliares.contiene("Perro", "gato"));
+
+        // Formatear fecha nula
+        assertNull(FuncionesAuxiliares.formatearFecha(null));
+    }
+
     // ------------------------------------------
     // PRUEBAS DE METADATOS
     // ------------------------------------------
