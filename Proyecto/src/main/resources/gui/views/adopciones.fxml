@@ -3,6 +3,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 
@@ -18,9 +19,17 @@
         <Button text="Nueva solicitud" styleClass="primary-button"/>
         <Button text="Aprobar" styleClass="secondary-button"/>
         <Button text="Rechazar" styleClass="danger-button"/>
-        <Button text="Actualizar" styleClass="secondary-button"/>
     </HBox>
 
-    <TableView fx:id="tablaAdopciones" VBox.vgrow="ALWAYS"/>
+    <TableView fx:id="tablaAdopciones" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="180"/>
+            <TableColumn fx:id="colAnimalId" text="ID animal" prefWidth="180"/>
+            <TableColumn fx:id="colDniAdoptante" text="DNI adoptante" prefWidth="120"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+            <TableColumn fx:id="colFechaSolicitud" text="Fecha solicitud" prefWidth="150"/>
+            <TableColumn fx:id="colFechaResolucion" text="Fecha resolución" prefWidth="150"/>
+        </columns>
+    </TableView>
 
 </VBox>
