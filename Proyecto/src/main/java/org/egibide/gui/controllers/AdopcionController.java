@@ -5,9 +5,13 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
-import org.bson.types.ObjectId;
+import javafx.util.StringConverter;
 import org.egibide.models.Adopcion;
+import org.egibide.models.Adoptante;
+import org.egibide.models.Animal;
 import org.egibide.services.AdopcionService;
+import org.egibide.services.AdoptanteService;
+import org.egibide.services.AnimalService;
 
 import java.util.ArrayList;
 import java.util.Optional;
@@ -31,6 +35,8 @@ public class AdopcionController {
     private TableColumn<Adopcion, Object> colFechaResolucion;
 
     private final AdopcionService adopcionService = new AdopcionService();
+    private final AnimalService animalService = new AnimalService();
+    private final AdoptanteService adoptanteService = new AdoptanteService();
 
     @FXML
     public void initialize() {
@@ -89,18 +95,72 @@ public class AdopcionController {
                 botonGuardar, ButtonType.CANCEL
         );
 
-        TextField txtAnimalId = new TextField();
-        TextField txtDniAdoptante = new TextField();
+        ComboBox<Animal> cmbAnimal = new ComboBox<>();
+        ComboBox<Adoptante> cmbAdoptante = new ComboBox<>();
+
+        // Filtrar los animales del ComboBox para que solo permita crear solicitudes para animales disponibles o reservados
+        cmbAnimal.setItems(
+                FXCollections.observableArrayList(
+                        animalService.listar().stream()
+                                .filter(a -> a.getEstado().equals("disponible")
+                                        || a.getEstado().equals("reservado"))
+                                .toList()
+                )
+        );
+
+        cmbAdoptante.setItems(
+                FXCollections.observableArrayList(adoptanteService.listar())
+        );
+
+        // Mostrar nombre, especie e ID del animal
+        cmbAnimal.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Animal animal) {
+                return animal == null ? "" :
+                        animal.getNombre() + " (" + animal.getEspecie()
+                                + ") - " + animal.getId().toHexString();
+            }
+
+            @Override
+            public Animal fromString(String texto) {
+                return null;
+            }
+        });
+
+        // Mostrar nombre y DNI del adoptante
+        cmbAdoptante.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Adoptante adoptante) {
+                return adoptante == null ? "" :
+                        adoptante.getNombre() + " "
+                                + adoptante.getApellido1() + " ("
+                                + adoptante.getDni() + ")";
+            }
+
+            @Override
+            public Adoptante fromString(String texto) {
+                return null;
+            }
+        });
+
+        cmbAnimal.setPromptText("Selecciona un animal");
+        cmbAdoptante.setPromptText("Selecciona un adoptante");
+
         TextArea txtObservaciones = new TextArea();
 
         txtObservaciones.setPrefRowCount(3);
 
         if (!esNueva) {
-            txtAnimalId.setText(adopcionOriginal.getAnimalId().toHexString());
-            txtDniAdoptante.setText(adopcionOriginal.getDniAdoptante());
+            cmbAnimal.setValue(
+                    animalService.buscarPorId(adopcionOriginal.getAnimalId())
+            );
 
-            txtAnimalId.setDisable(true);
-            txtDniAdoptante.setDisable(true);
+            cmbAdoptante.setValue(
+                    adoptanteService.buscarPorDni(adopcionOriginal.getDniAdoptante())
+            );
+
+            cmbAnimal.setDisable(true);
+            cmbAdoptante.setDisable(true);
 
             txtObservaciones.setText(adopcionOriginal.getObservaciones());
         }
@@ -109,16 +169,9 @@ public class AdopcionController {
         formulario.setHgap(10);
         formulario.setVgap(10);
 
-        // TODO : El id y el dni deberian de segir por unos ComboBox (para no tener q teclear; solo clicar en la opcion deseada)
-        if (esNueva) {
-            formulario.addRow(0, new Label("ID del animal:"), txtAnimalId);
-            formulario.addRow(1, new Label("DNI del adoptante:"), txtDniAdoptante);
-            formulario.addRow(2, new Label("Observaciones:"), txtObservaciones);
-        } else {
-            formulario.addRow(0, new Label("ID del animal:"), txtAnimalId);
-            formulario.addRow(1, new Label("DNI del adoptante:"), txtDniAdoptante);
-            formulario.addRow(2, new Label("Observaciones:"), txtObservaciones);
-        }
+        formulario.addRow(0, new Label("Animal:"), cmbAnimal);
+        formulario.addRow(1, new Label("Adoptante:"), cmbAdoptante);
+        formulario.addRow(2, new Label("Observaciones:"), txtObservaciones);
 
         dialogo.getDialogPane().setContent(formulario);
 
@@ -129,22 +182,25 @@ public class AdopcionController {
                 Adopcion adopcion = new Adopcion();
 
                 if (esNueva) {
-                    String idTexto = txtAnimalId.getText().trim();
+                    Animal animalSeleccionado = cmbAnimal.getValue();
+                    Adoptante adoptanteSeleccionado = cmbAdoptante.getValue();
 
-                    if (!ObjectId.isValid(idTexto)) {
-                        throw new IllegalArgumentException(
-                                "El ID del animal no tiene un formato válido."
-                        );
+                    if (animalSeleccionado == null) {
+                        throw new IllegalArgumentException("Debes seleccionar un animal");
                     }
 
-                    adopcion.setAnimalId(new ObjectId(idTexto));
-                    adopcion.setDniAdoptante(txtDniAdoptante.getText().trim());
+                    if (adoptanteSeleccionado == null) {
+                        throw new IllegalArgumentException("Debes seleccionar un adoptante");
+                    }
+
+                    adopcion.setAnimalId(animalSeleccionado.getId());
+                    adopcion.setDniAdoptante(adoptanteSeleccionado.getDni());
                     adopcion.setObservaciones(txtObservaciones.getText().trim());
                     adopcion.setSeguimiento(new ArrayList<>());
 
                     adopcionService.crear(adopcion);
 
-                    mostrarInformacion("Solicitud creada correctamente.");
+                    mostrarInformacion("Solicitud creada correctamente");
 
                 } else {
                     adopcion.setId(adopcionOriginal.getId());

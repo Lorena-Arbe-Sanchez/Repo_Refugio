@@ -1,39 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 
-<VBox spacing="25"
-      xmlns="http://javafx.com/javafx/20"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.egibide.gui.controllers.UtilsController"
-      styleClass="page">
+<ScrollPane fitToWidth="true"
+            fitToHeight="false"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.egibide.gui.controllers.UtilsController"
+            styleClass="page">
 
-    <Label text="Utilidades" styleClass="page-title"/>
+    <content>
+        <VBox spacing="20">
 
-    <VBox spacing="10" styleClass="dashboard-card">
-        <Label text="Exportación de datos" styleClass="card-title"/>
-        <Label text="Exporta las colecciones y los informes en XML o JSON."
-               styleClass="card-description"/>
-        <HBox spacing="10">
-            <Button text="Exportar XML" styleClass="primary-button"/>
-            <Button text="Exportar JSON" styleClass="primary-button"/>
-            <Button text="Exportar todo" styleClass="secondary-button"/>
-        </HBox>
-    </VBox>
+            <Label text="Utilidades" styleClass="page-title"/>
 
-    <VBox spacing="10" styleClass="dashboard-card">
-        <Label text="Metadatos de MongoDB" styleClass="card-title"/>
-        <Button text="Consultar metadatos" styleClass="secondary-button"/>
-        <Button text="Exportar metadatos" styleClass="secondary-button"/>
-    </VBox>
+            <!-- EXPORTACIONES -->
+            <VBox spacing="10" styleClass="dashboard-card">
+                <Label text="Exportación de datos" styleClass="card-title"/>
+                <Label text="Exporta las colecciones en XML, JSON o ambos formatos."
+                       styleClass="card-description"/>
+                <HBox spacing="10">
+                    <VBox spacing="5">
+                        <Label text="Colección"/>
+                        <ComboBox fx:id="cmbColeccion" prefWidth="220"
+                                  promptText="Selecciona una colección"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Formato"/>
+                        <ComboBox fx:id="cmbFormato" prefWidth="180"
+                                  promptText="Selecciona un formato"/>
+                    </VBox>
+                </HBox>
+                <Button text="Exportar" onAction="#exportarDatos"
+                        styleClass="primary-button"/>
+            </VBox>
 
-    <VBox spacing="10" styleClass="dashboard-card">
-        <Label text="Estadísticas e informes" styleClass="card-title"/>
-        <Button text="Estadísticas del refugio" styleClass="secondary-button"/>
-        <Button text="Estadísticas de adopciones" styleClass="secondary-button"/>
-    </VBox>
+            <!-- ANÁLISIS Y ESTADÍSTICAS -->
+            <VBox spacing="10" styleClass="dashboard-card">
+                <Label text="Análisis y estadísticas" styleClass="card-title"/>
+                <Label text="Genera informes sobre la actividad del refugio."
+                       styleClass="card-description"/>
+                <ComboBox fx:id="cmbInforme" prefWidth="280"
+                          promptText="Selecciona un informe"/>
+                <Button text="Generar informe" onAction="#generarInforme"
+                        styleClass="secondary-button"/>
 
-</VBox>
+                <TextArea fx:id="areaInforme"
+                          editable="false"
+                          wrapText="true"
+                          prefHeight="400"
+                          minHeight="400"
+                          maxHeight="400"
+                          promptText="Aquí aparecerán los resultados del informe..."/>
+            </VBox>
+
+            <!-- METADATOS -->
+            <VBox spacing="10" styleClass="dashboard-card">
+                <Label text="Metadatos de MongoDB" styleClass="card-title"/>
+                <Label text="Consulta y exporta la estructura de la base de datos."
+                       styleClass="card-description"/>
+                <HBox spacing="10">
+                    <Button text="Consultar metadatos" onAction="#consultarMetadatos"
+                            styleClass="secondary-button"/>
+                    <Button text="Exportar metadatos" onAction="#exportarMetadatos"
+                            styleClass="secondary-button"/>
+                </HBox>
+
+                <TextArea fx:id="areaMetadatos"
+                          editable="false"
+                          wrapText="true"
+                          prefHeight="400"
+                          minHeight="400"
+                          maxHeight="400"
+                          promptText="Aquí aparecerán los metadatos de MongoDB..."/>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

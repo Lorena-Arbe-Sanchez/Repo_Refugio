@@ -2,41 +2,9 @@
     -fx-font-family: "Segoe UI", sans-serif;
 }
 
+/* Fondos */
 .main-background {
     -fx-background-color: #F4F6F9;
-}
-
-.sidebar {
-    -fx-background-color: #263548;
-    -fx-padding: 30 18 25 18;
-}
-
-.sidebar-title {
-    -fx-text-fill: white;
-    -fx-font-size: 21px;
-    -fx-font-weight: bold;
-    -fx-padding: 0 0 15 0;
-}
-
-.sidebar-subtitle {
-    -fx-text-fill: #AAB7C5;
-    -fx-font-size: 11px;
-    -fx-font-weight: bold;
-    -fx-padding: 10 0 5 5;
-}
-
-.menu-button {
-    -fx-background-color: transparent;
-    -fx-text-fill: #E8EDF2;
-    -fx-font-size: 14px;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 12 15;
-    -fx-cursor: hand;
-    -fx-background-radius: 6;
-}
-
-.menu-button:hover {
-    -fx-background-color: #3A4D63;
 }
 
 .content-area {
@@ -49,10 +17,45 @@
     -fx-background-color: #F4F6F9;
 }
 
+/* Menú lateral */
+.sidebar {
+    -fx-background-color: #294B46;
+    -fx-padding: 30 18 25 18;
+}
+
+.sidebar-title {
+    -fx-text-fill: white;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 15 0;
+}
+
+.sidebar-subtitle {
+    -fx-text-fill: #BFD8CE;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 10 0 5 5;
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #E8F0EC;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 15;
+    -fx-cursor: hand;
+    -fx-background-radius: 6;
+}
+
+.menu-button:hover {
+    -fx-background-color: #3F7469;
+}
+
+/* Títulos y textos */
 .page-title {
     -fx-font-size: 25px;
     -fx-font-weight: bold;
-    -fx-text-fill: #263548;
+    -fx-text-fill: #294B46;
 }
 
 .page-description {
@@ -60,6 +63,7 @@
     -fx-text-fill: #68778A;
 }
 
+/* Tarjetas */
 .dashboard-card {
     -fx-background-color: white;
     -fx-padding: 22;
@@ -72,7 +76,7 @@
 .card-title {
     -fx-font-size: 17px;
     -fx-font-weight: bold;
-    -fx-text-fill: #263548;
+    -fx-text-fill: #294B46;
 }
 
 .card-description {
@@ -80,8 +84,9 @@
     -fx-text-fill: #68778A;
 }
 
+/* Botones principales */
 .primary-button {
-    -fx-background-color: #365F83;
+    -fx-background-color: #3F7469;
     -fx-text-fill: white;
     -fx-padding: 10 16;
     -fx-background-radius: 6;
@@ -89,21 +94,23 @@
 }
 
 .primary-button:hover {
-    -fx-background-color: #294B69;
+    -fx-background-color: #315D55;
 }
 
+/* Botones secundarios */
 .secondary-button {
-    -fx-background-color: #E3EAF1;
-    -fx-text-fill: #263548;
+    -fx-background-color: #DCEBE5;
+    -fx-text-fill: #294B46;
     -fx-padding: 10 16;
     -fx-background-radius: 6;
     -fx-cursor: hand;
 }
 
 .secondary-button:hover {
-    -fx-background-color: #D1DCE7;
+    -fx-background-color: #BFD8CE;
 }
 
+/* Botones de acciones peligrosas */
 .danger-button {
     -fx-background-color: #F5E3E3;
     -fx-text-fill: #A33C3C;
@@ -116,6 +123,7 @@
     -fx-background-color: #EED0D0;
 }
 
+/* Tablas */
 .table-view {
     -fx-background-color: white;
     -fx-background-radius: 8;
