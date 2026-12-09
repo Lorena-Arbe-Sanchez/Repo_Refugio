@@ -11,6 +11,7 @@
       fx:controller="org.egibide.gui.controllers.InicioController"
       styleClass="page">
 
+    <!-- TODO : Habría q pillar el nombre de la BD, por si se ha cambiado -->
     <Label fx:id="lblNombreRefugio"
            text="Refugio Huellas Felices"
            styleClass="page-title"/>

@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.GridPane?>
 
@@ -17,25 +16,30 @@
     <GridPane hgap="15" vgap="15">
 
         <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label fx:id="lblNombre" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <Label text="Razón social:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoRazonSocial" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label fx:id="lblRazonSocial" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
         <Label text="Dirección:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoDireccion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label fx:id="lblDireccion" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
         <Label text="CIF:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoCif" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label fx:id="lblCif" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
         <Label text="Teléfono:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoTelefono" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label fx:id="lblTelefono" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
         <Label text="Correo:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoCorreo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label fx:id="lblCorreo" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de apertura:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <Label fx:id="lblFechaApertura" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
     </GridPane>
 
-    <Button text="Guardar cambios" styleClass="primary-button"/>
+    <Button text="Modificar datos"
+            onAction="#modificarRefugio"
+            styleClass="primary-button"/>
 
 </VBox>

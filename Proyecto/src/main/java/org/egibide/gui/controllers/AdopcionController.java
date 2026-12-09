@@ -226,7 +226,7 @@ public class AdopcionController {
         }
 
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Dar de baja solicitud.");
+        confirmacion.setTitle("Dar de baja solicitud");
         confirmacion.setHeaderText("¿Quieres dar de baja esta solicitud?");
         confirmacion.setContentText(
                 "Solicitud: " + adopcion.getId()

@@ -228,7 +228,7 @@ public class AdoptanteController {
         }
 
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmacion.setTitle("Dar de baja adoptante.");
+        confirmacion.setTitle("Dar de baja adoptante");
         confirmacion.setHeaderText("¿Quieres dar de baja a este adoptante?");
         confirmacion.setContentText(
                 adoptante.getNombre() + " " + adoptante.getApellido1()
