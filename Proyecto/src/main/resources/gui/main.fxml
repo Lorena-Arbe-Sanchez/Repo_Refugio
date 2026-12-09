@@ -15,7 +15,6 @@
     <left>
         <VBox spacing="15" prefWidth="230" styleClass="sidebar">
 
-            <!-- TODO : Habría q pillar el nombre de la BD, por si se ha cambiado -->
             <Label text="🐾 Huellas Felices"
                    styleClass="sidebar-title"/>
 

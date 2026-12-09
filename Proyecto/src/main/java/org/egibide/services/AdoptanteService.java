@@ -53,7 +53,6 @@ public class AdoptanteService {
         return adoptanteDao.listar();
     }
 
-    // TODO : No se debe poder actualizar el DNI + También impediría dar de baja a un adoptante que tenga solicitudes pendientes. Las adopciones históricas deberían conservar su referencia.
     // Actualizar un adoptante sin modificar su DNI
     public boolean actualizar(String dniOriginal, Adoptante adoptante) {
 

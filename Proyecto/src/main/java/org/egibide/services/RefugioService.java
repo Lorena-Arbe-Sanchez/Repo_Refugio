@@ -25,7 +25,6 @@ public class RefugioService {
         refugioDao.guardar(refugio);
     }
 
-    // TODO : Y comprobaciones de longitud? Y en los demás servicios?
     // Validar los datos del refugio
     private void validar(Refugio refugio) {
 

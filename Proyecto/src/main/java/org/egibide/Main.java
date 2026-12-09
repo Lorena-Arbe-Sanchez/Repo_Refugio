@@ -127,7 +127,6 @@ public class Main {
         }
     }
 
-    // TODO : Intentar unificar esta función con la de "mostrarRefuio" ya q prácticamente sacan lo mismo a parte del color y tal
     private static void mostrarDatosRefugio(RefugioService refugioService) {
 
         System.out.println(COLOR_AZUL + "\n\n========== DATOS DEL REFUGIO ==========");
@@ -257,7 +256,6 @@ public class Main {
 
             System.out.println("\n===== MODIFICAR ANIMAL =====");
 
-            // TODO : Antes de pedir el ID, que saque un listado de los IDs con algunos datos
             if (!listarAnimalesParaSeleccion(animalService)) {
                 return;
             }

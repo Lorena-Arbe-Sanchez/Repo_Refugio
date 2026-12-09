@@ -73,7 +73,6 @@ public class AnimalService {
         return animalDao.actualizar(animal);
     }
 
-    // TODO : Comprobar las adopciones pendientes/aprobadas (aunque es verdad q un animal podria fallecer antes de ser adoptado esté en el estado q esté; entonces se debería de poder marcar como eliminado por aquí, y entonces se le cambiaría "automáticamente" el estado mediante los otros servicios/daos y así)
     // Dar de baja un animal
     public boolean darDeBaja(ObjectId id) {
 

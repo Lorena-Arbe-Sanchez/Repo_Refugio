@@ -14,26 +14,6 @@ import org.egibide.services.AdoptanteService;
 import java.util.Locale;
 import java.util.Optional;
 
-/* TODO
-¿Qué significa consultar una adopción histórica tras la baja?
-Imagina este caso:
-1. Registras a una adoptante con DNI 12345678Z.
-2. Esa persona realiza una solicitud de adopción.
-3. La solicitud se rechaza o se aprueba.
-4. Tiempo después, das de baja a esa adoptante.
-La adopción debe seguir apareciendo en el historial, conservando el DNI de la persona que la realizó.
-
-¿Por qué? Porque dar de baja a un adoptante no significa borrar su historial. En tu proyecto utilizas bajas lógicas (eliminado = true), por lo que los datos históricos deben conservarse.
-
-Por tanto, la prueba consiste en:
-- Crear un adoptante.
-- Crear una solicitud de adopción y resolverla.
-- Dar de baja al adoptante.
-- Entrar en adopciones y comprobar que la solicitud sigue apareciendo con su DNI.
-Comportamiento esperado
- La adopción debe seguir existiendo y conservar su referencia al adoptante, aunque este ya no aparezca en el listado de adoptantes activos.
- */
-
 public class AdoptanteController {
 
     @FXML

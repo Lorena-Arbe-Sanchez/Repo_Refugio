@@ -24,7 +24,6 @@ public class MainFX extends Application {
                     getClass().getResource("/gui/styles.css").toExternalForm()
             );
 
-            // TODO : Habría q pillar el nombre de la BD, por si se ha cambiado
             stage.setTitle("Refugio Huellas Felices");
             stage.setMinWidth(1000);
             stage.setMinHeight(650);
