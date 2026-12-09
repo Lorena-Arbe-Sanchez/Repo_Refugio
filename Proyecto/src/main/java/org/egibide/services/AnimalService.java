@@ -149,14 +149,17 @@ public class AnimalService {
             throw new IllegalArgumentException("⚠️ La edad debe ser igual o superior a cero.");
         }
 
-        if (animal.getSexo() == null ||
-                !Set.of("macho", "hembra", "desconocido")
-                        .contains(animal.getSexo().trim().toLowerCase(Locale.ROOT))) {
+        String sexo = animal.getSexo().trim();
 
-            throw new IllegalArgumentException("⚠️ El sexo no es válido.");
+        if (!List.of("macho", "hembra", "desconocido")
+                .contains(sexo.toLowerCase())) {
+            throw new IllegalArgumentException("⚠ El sexo no es válido.");
         }
 
-        animal.setSexo(animal.getSexo().trim().toLowerCase(Locale.ROOT));
+        sexo = sexo.substring(0, 1).toUpperCase()
+                + sexo.substring(1).toLowerCase();
+
+        animal.setSexo(sexo);
 
         Validaciones.validarFecha(animal.getFechaIngreso(), "La fecha de ingreso");
     }

@@ -16,8 +16,14 @@
     <Label text="Gestión de animales" styleClass="page-title"/>
 
     <HBox spacing="10">
-        <Button text="Añadir animal" styleClass="primary-button"/>
-        <Button text="Modificar" styleClass="secondary-button"/>
+        <Button text="Añadir animal"
+                onAction="#crearAnimal"
+                styleClass="primary-button"/>
+
+        <Button text="Modificar"
+                onAction="#modificarAnimal"
+                styleClass="secondary-button"/>
+
         <Button text="Dar de baja"
                 onAction="#darDeBaja"
                 styleClass="danger-button"/>
