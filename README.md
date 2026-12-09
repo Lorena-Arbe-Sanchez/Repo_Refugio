@@ -3,6 +3,15 @@
 Aplicación de gestión de un refugio de animales desarrollada en Java, con MongoDB como sistema de almacenamiento y
 JavaFX como interfaz gráfica.
 
+## Documentación y manual de usuario
+
+La aplicación dispone de un manual de usuario con explicaciones detalladas, instrucciones de uso, capturas de pantalla y
+enlaces de apoyo.
+
+Puedes consultarlo aquí:
+
+📖 [Manual de usuario – Refugio Huellas Felices](https://docs.google.com/document/d/1JoxFKS42o_OjMPziltVG6c0jtBKs5WoRDkAGepk-8Vk/edit?usp=sharing)
+
 ## 1. Requisitos previos
 
 Para ejecutar el proyecto es necesario disponer de:

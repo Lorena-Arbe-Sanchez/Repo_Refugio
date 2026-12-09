@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
 
@@ -11,7 +10,6 @@
       fx:controller="org.egibide.gui.controllers.InicioController"
       styleClass="page">
 
-    <!-- TODO : Habría q pillar el nombre de la BD, por si se ha cambiado -->
     <Label fx:id="lblNombreRefugio"
            text="Refugio Huellas Felices"
            styleClass="page-title"/>
@@ -42,5 +40,39 @@
         </VBox>
 
     </HBox>
+
+    <VBox spacing="12" styleClass="dashboard-card">
+
+        <Label text="Acerca de la aplicación"
+               styleClass="card-title"/>
+
+        <Label text="Sistema de gestión de refugios de animales"
+               styleClass="page-description"/>
+
+        <Label wrapText="true"
+               text="Esta aplicación permite gestionar de forma centralizada la información de un refugio y facilitar el seguimiento de sus animales y procesos de adopción."/>
+
+        <Label text="Funcionalidades principales"
+               styleClass="card-title"/>
+
+        <Label wrapText="true"
+               text="• Animales: registro, consulta, modificación, bajas e historial médico."/>
+
+        <Label wrapText="true"
+               text="• Adoptantes: gestión de datos personales y preferencias de adopción."/>
+
+        <Label wrapText="true"
+               text="• Adopciones: creación y seguimiento de solicitudes, aprobación y rechazo."/>
+
+        <Label wrapText="true"
+               text="• Refugio: consulta y gestión de la información del refugio."/>
+
+        <Label wrapText="true"
+               text="• Utilidades: estadísticas, análisis, exportación de datos a XML y JSON y consulta de metadatos de MongoDB."/>
+
+        <Label wrapText="true"
+               text="Los datos se almacenan en una base de datos MongoDB. Las operaciones realizadas desde la aplicación se reflejan en ella."/>
+
+    </VBox>
 
 </VBox>
