@@ -16,9 +16,17 @@
     <Label text="Gestión de adoptantes" styleClass="page-title"/>
 
     <HBox spacing="10">
-        <Button text="Añadir adoptante" styleClass="primary-button"/>
-        <Button text="Modificar" styleClass="secondary-button"/>
-        <Button text="Dar de baja" styleClass="danger-button"/>
+        <Button text="Añadir adoptante"
+                onAction="#crearAdoptante"
+                styleClass="primary-button"/>
+
+        <Button text="Modificar"
+                onAction="#modificarAdoptante"
+                styleClass="secondary-button"/>
+
+        <Button text="Dar de baja"
+                onAction="#darDeBaja"
+                styleClass="danger-button"/>
     </HBox>
 
     <TableView fx:id="tablaAdoptantes" VBox.vgrow="ALWAYS">

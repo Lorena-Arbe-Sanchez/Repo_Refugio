@@ -67,7 +67,7 @@ public class AnimalController {
         Animal animal = tablaAnimales.getSelectionModel().getSelectedItem();
 
         if (animal == null) {
-            mostrarAviso("Selecciona un animal de la tabla");
+            mostrarAviso("Selecciona un animal de la tabla.");
             return;
         }
 
@@ -81,8 +81,8 @@ public class AnimalController {
         Dialog<ButtonType> dialogo = new Dialog<>();
         dialogo.setTitle(esNuevo ? "Añadir animal" : "Modificar animal");
         dialogo.setHeaderText(esNuevo
-                ? "Introduce los datos del nuevo animal"
-                : "Modifica los datos del animal");
+                ? "Introduce los datos del nuevo animal."
+                : "Modifica los datos del animal.");
 
         ButtonType botonGuardar = new ButtonType(
                 "Guardar", ButtonBar.ButtonData.OK_DONE
@@ -190,21 +190,21 @@ public class AnimalController {
 
                 if (esNuevo) {
                     animalService.crear(animal);
-                    mostrarInformacion("Animal creado correctamente");
+                    mostrarInformacion("Animal creado correctamente.");
                 } else {
                     boolean correcto = animalService.actualizar(animal);
 
                     if (correcto) {
-                        mostrarInformacion("Animal modificado correctamente");
+                        mostrarInformacion("Animal modificado correctamente.");
                     } else {
-                        mostrarAviso("No se ha podido modificar el animal");
+                        mostrarAviso("No se ha podido modificar el animal.");
                     }
                 }
 
                 cargarAnimales();
 
             } catch (NumberFormatException e) {
-                mostrarError("La edad debe ser un número entero");
+                mostrarError("La edad debe ser un número entero.");
             } catch (Exception e) {
                 mostrarError(e.getMessage());
             }
@@ -217,7 +217,7 @@ public class AnimalController {
         Animal animal = tablaAnimales.getSelectionModel().getSelectedItem();
 
         if (animal == null) {
-            mostrarAviso("Selecciona un animal de la tabla");
+            mostrarAviso("Selecciona un animal de la tabla.");
             return;
         }
 
@@ -235,10 +235,10 @@ public class AnimalController {
                 boolean correcto = animalService.darDeBaja(animal.getId());
 
                 if (correcto) {
-                    mostrarInformacion("Animal dado de baja correctamente");
+                    mostrarInformacion("Animal dado de baja correctamente.");
                     cargarAnimales();
                 } else {
-                    mostrarAviso("No se ha podido dar de baja al animal");
+                    mostrarAviso("No se ha podido dar de baja al animal.");
                 }
 
             } catch (Exception e) {
