@@ -1,6 +1,8 @@
 package org.egibide.gui.controllers;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -9,6 +11,7 @@ import org.bson.Document;
 import org.egibide.models.Adoptante;
 import org.egibide.services.AdoptanteService;
 
+import java.util.Locale;
 import java.util.Optional;
 
 /* TODO
@@ -49,7 +52,15 @@ public class AdoptanteController {
     @FXML
     private TableColumn<Adoptante, String> colEmail;
 
+    @FXML
+    private TextField txtBuscar;
+
     private final AdoptanteService adoptanteService = new AdoptanteService();
+
+    private final ObservableList<Adoptante> listaAdoptantes =
+            FXCollections.observableArrayList();
+
+    private FilteredList<Adoptante> adoptantesFiltrados;
 
     @FXML
     public void initialize() {
@@ -60,14 +71,18 @@ public class AdoptanteController {
         colTelefono.setCellValueFactory(new PropertyValueFactory<>("telefono"));
         colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
 
+        adoptantesFiltrados = new FilteredList<>(listaAdoptantes, adoptante -> true);
+        tablaAdoptantes.setItems(adoptantesFiltrados);
+
+        txtBuscar.textProperty().addListener((observable, anterior, nuevo) ->
+                filtrarAdoptantes(nuevo)
+        );
+
         cargarAdoptantes();
     }
 
-    // Cargar adoptantes
     private void cargarAdoptantes() {
-        tablaAdoptantes.setItems(
-                FXCollections.observableArrayList(adoptanteService.listar())
-        );
+        listaAdoptantes.setAll(adoptanteService.listar());
     }
 
     // Crear adoptante
@@ -252,6 +267,31 @@ public class AdoptanteController {
                 mostrarError(e.getMessage());
             }
         }
+    }
+
+    private void filtrarAdoptantes(String texto) {
+        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
+
+        adoptantesFiltrados.setPredicate(adoptante -> {
+            if (busqueda.isEmpty()) {
+                return true;
+            }
+
+            return contiene(adoptante.getDni(), busqueda)
+                    || contiene(adoptante.getNombre(), busqueda)
+                    || contiene(adoptante.getApellido1(), busqueda)
+                    || contiene(adoptante.getApellido2(), busqueda)
+                    || contiene(adoptante.getTelefono(), busqueda)
+                    || contiene(adoptante.getDireccion(), busqueda)
+                    || contiene(adoptante.getEmail(), busqueda)
+                    || contiene(adoptante.getFechaRegistro(), busqueda)
+                    || contiene(adoptante.getPreferenciasAdopcion(), busqueda);
+        });
+    }
+
+    private boolean contiene(Object valor, String busqueda) {
+        return valor != null
+                && valor.toString().toLowerCase(Locale.ROOT).contains(busqueda);
     }
 
     private void mostrarAviso(String mensaje) {

@@ -1,6 +1,8 @@
 package org.egibide.gui.controllers;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -14,6 +16,7 @@ import org.egibide.services.AdoptanteService;
 import org.egibide.services.AnimalService;
 
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Optional;
 
 public class AdopcionController {
@@ -34,9 +37,17 @@ public class AdopcionController {
     @FXML
     private TableColumn<Adopcion, Object> colFechaResolucion;
 
+    @FXML
+    private TextField txtBuscar;
+
     private final AdopcionService adopcionService = new AdopcionService();
     private final AnimalService animalService = new AnimalService();
     private final AdoptanteService adoptanteService = new AdoptanteService();
+
+    private final ObservableList<Adopcion> listaAdopciones =
+            FXCollections.observableArrayList();
+
+    private FilteredList<Adopcion> adopcionesFiltradas;
 
     @FXML
     public void initialize() {
@@ -47,14 +58,18 @@ public class AdopcionController {
         colFechaSolicitud.setCellValueFactory(new PropertyValueFactory<>("fechaSolicitud"));
         colFechaResolucion.setCellValueFactory(new PropertyValueFactory<>("fechaResolucion"));
 
+        adopcionesFiltradas = new FilteredList<>(listaAdopciones, adopcion -> true);
+        tablaAdopciones.setItems(adopcionesFiltradas);
+
+        txtBuscar.textProperty().addListener((observable, anterior, nuevo) ->
+                filtrarAdopciones(nuevo)
+        );
+
         cargarAdopciones();
     }
 
-    // Cargar adopciones
     private void cargarAdopciones() {
-        tablaAdopciones.setItems(
-                FXCollections.observableArrayList(adopcionService.listar())
-        );
+        listaAdopciones.setAll(adopcionService.listar());
     }
 
     // Crear solicitud
@@ -316,6 +331,30 @@ public class AdopcionController {
         }
 
         return adopcion;
+    }
+
+    private void filtrarAdopciones(String texto) {
+        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
+
+        adopcionesFiltradas.setPredicate(adopcion -> {
+            if (busqueda.isEmpty()) {
+                return true;
+            }
+
+            return contiene(adopcion.getId(), busqueda)
+                    || contiene(adopcion.getAnimalId(), busqueda)
+                    || contiene(adopcion.getDniAdoptante(), busqueda)
+                    || contiene(adopcion.getEstado(), busqueda)
+                    || contiene(adopcion.getFechaSolicitud(), busqueda)
+                    || contiene(adopcion.getFechaResolucion(), busqueda)
+                    || contiene(adopcion.getObservaciones(), busqueda)
+                    || contiene(adopcion.getSeguimiento(), busqueda);
+        });
+    }
+
+    private boolean contiene(Object valor, String busqueda) {
+        return valor != null
+                && valor.toString().toLowerCase(Locale.ROOT).contains(busqueda);
     }
 
     private void mostrarAviso(String mensaje) {

@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TextField?>
 
 <VBox spacing="20"
       xmlns="http://javafx.com/javafx/20"
@@ -36,6 +37,10 @@
                 onAction="#darDeBaja"
                 styleClass="danger-button"/>
     </HBox>
+
+    <TextField fx:id="txtBuscar"
+               promptText="Buscar por ID, animal, DNI, estado, fechas..."
+               prefWidth="400"/>
 
     <TableView fx:id="tablaAdopciones" VBox.vgrow="ALWAYS">
         <columns>

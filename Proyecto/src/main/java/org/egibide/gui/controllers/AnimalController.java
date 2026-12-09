@@ -1,6 +1,8 @@
 package org.egibide.gui.controllers;
 
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -12,6 +14,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Locale;
 import java.util.Optional;
 
 public class AnimalController {
@@ -34,7 +37,15 @@ public class AnimalController {
     @FXML
     private TableColumn<Animal, String> colEstado;
 
+    @FXML
+    private TextField txtBuscar;
+
     private final AnimalService animalService = new AnimalService();
+
+    private final ObservableList<Animal> listaAnimales =
+            FXCollections.observableArrayList();
+
+    private FilteredList<Animal> animalesFiltrados;
 
     @FXML
     public void initialize() {
@@ -46,13 +57,18 @@ public class AnimalController {
         colSexo.setCellValueFactory(new PropertyValueFactory<>("sexo"));
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
+        animalesFiltrados = new FilteredList<>(listaAnimales, animal -> true);
+        tablaAnimales.setItems(animalesFiltrados);
+
+        txtBuscar.textProperty().addListener((observable, anterior, nuevo) ->
+                filtrarAnimales(nuevo)
+        );
+
         cargarAnimales();
     }
 
     private void cargarAnimales() {
-        tablaAnimales.setItems(
-                FXCollections.observableArrayList(animalService.listar())
-        );
+        listaAnimales.setAll(animalService.listar());
     }
 
     // Crear animal
@@ -97,7 +113,6 @@ public class AnimalController {
         TextField txtRaza = new TextField();
         TextField txtEdad = new TextField();
 
-        // TODO : Ponerlos con CamelCase y guardarlos tambn así
         ComboBox<String> cmbSexo = new ComboBox<>(
                 FXCollections.observableArrayList(
                         "Macho", "Hembra", "Desconocido"
@@ -245,6 +260,31 @@ public class AnimalController {
                 mostrarError(e.getMessage());
             }
         }
+    }
+
+    private void filtrarAnimales(String texto) {
+        String busqueda = texto.trim().toLowerCase(Locale.ROOT);
+
+        animalesFiltrados.setPredicate(animal -> {
+            if (busqueda.isEmpty()) {
+                return true;
+            }
+
+            return contiene(animal.getId(), busqueda)
+                    || contiene(animal.getNombre(), busqueda)
+                    || contiene(animal.getEspecie(), busqueda)
+                    || contiene(animal.getRaza(), busqueda)
+                    || contiene(animal.getEdad(), busqueda)
+                    || contiene(animal.getSexo(), busqueda)
+                    || contiene(animal.getDescripcion(), busqueda)
+                    || contiene(animal.getEstado(), busqueda)
+                    || contiene(animal.getFechaIngreso(), busqueda);
+        });
+    }
+
+    private boolean contiene(Object valor, String busqueda) {
+        return valor != null
+                && valor.toString().toLowerCase(Locale.ROOT).contains(busqueda);
     }
 
     private void mostrarAviso(String mensaje) {
