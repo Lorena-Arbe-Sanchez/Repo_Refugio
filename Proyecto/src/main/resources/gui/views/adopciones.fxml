@@ -16,9 +16,25 @@
     <Label text="Gestión de adopciones" styleClass="page-title"/>
 
     <HBox spacing="10">
-        <Button text="Nueva solicitud" styleClass="primary-button"/>
-        <Button text="Aprobar" styleClass="secondary-button"/>
-        <Button text="Rechazar" styleClass="danger-button"/>
+        <Button text="Nueva solicitud"
+                onAction="#crearAdopcion"
+                styleClass="primary-button"/>
+
+        <Button text="Modificar"
+                onAction="#modificarAdopcion"
+                styleClass="secondary-button"/>
+
+        <Button text="Aprobar"
+                onAction="#aprobarAdopcion"
+                styleClass="secondary-button"/>
+
+        <Button text="Rechazar"
+                onAction="#rechazarAdopcion"
+                styleClass="danger-button"/>
+
+        <Button text="Dar de baja"
+                onAction="#darDeBaja"
+                styleClass="danger-button"/>
     </HBox>
 
     <TableView fx:id="tablaAdopciones" VBox.vgrow="ALWAYS">
