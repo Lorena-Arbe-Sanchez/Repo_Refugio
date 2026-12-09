@@ -273,11 +273,9 @@ public class InsertarDatosIniciales {
             System.out.println("\n✅ Datos iniciales insertados correctamente.");
 
         } catch (Exception e) {
-
             System.out.println("❌ Error al insertar los datos: " + e.getMessage());
-
+            throw new RuntimeException(e);
         } finally {
-
             if (conexion != null) {
                 conexion.close();
             }
