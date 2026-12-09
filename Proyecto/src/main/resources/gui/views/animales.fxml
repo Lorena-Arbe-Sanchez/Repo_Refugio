@@ -43,6 +43,7 @@
             <TableColumn fx:id="colEdad" text="Edad" prefWidth="60"/>
             <TableColumn fx:id="colSexo" text="Sexo" prefWidth="90"/>
             <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
+            <TableColumn fx:id="colHistorialMedico" text="Historial médico"/>
         </columns>
     </TableView>
 

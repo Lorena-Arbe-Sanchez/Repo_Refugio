@@ -1,5 +1,6 @@
 package org.egibide.gui.controllers;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -7,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.GridPane;
+import org.bson.Document;
 import org.egibide.models.Animal;
 import org.egibide.services.AnimalService;
 
@@ -16,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class AnimalController {
 
@@ -40,6 +43,9 @@ public class AnimalController {
     @FXML
     private TextField txtBuscar;
 
+    @FXML
+    private TableColumn<Animal, String> colHistorialMedico;
+
     private final AnimalService animalService = new AnimalService();
 
     private final ObservableList<Animal> listaAnimales =
@@ -63,6 +69,20 @@ public class AnimalController {
         txtBuscar.textProperty().addListener((observable, anterior, nuevo) ->
                 filtrarAnimales(nuevo)
         );
+
+        colHistorialMedico.setCellValueFactory(datos -> {
+            Animal animal = datos.getValue();
+
+            if (animal.getHistorialMedico() == null || animal.getHistorialMedico().isEmpty()) {
+                return new SimpleStringProperty("Sin registros");
+            }
+
+            String historial = animal.getHistorialMedico().stream()
+                    .map(registro -> registro.getString("descripcion"))
+                    .collect(Collectors.joining(" | "));
+
+            return new SimpleStringProperty(historial);
+        });
 
         cargarAnimales();
     }
@@ -124,6 +144,19 @@ public class AnimalController {
 
         DatePicker fechaIngreso = new DatePicker();
 
+        // Campos opcionales para añadir una anotación al historial médico
+        DatePicker fechaRegistroMedico = new DatePicker();
+
+        TextArea txtRegistroMedico = new TextArea();
+        txtRegistroMedico.setPromptText("Descripción de la anotación médica...");
+        txtRegistroMedico.setPrefRowCount(2);
+        txtRegistroMedico.setWrapText(true);
+
+        TextArea txtHistorialExistente = new TextArea();
+        txtHistorialExistente.setEditable(false);
+        txtHistorialExistente.setWrapText(true);
+        txtHistorialExistente.setPrefRowCount(4);
+
         if (!esNuevo) {
             txtNombre.setText(animalOriginal.getNombre());
             txtEspecie.setText(animalOriginal.getEspecie());
@@ -161,6 +194,27 @@ public class AnimalController {
         formulario.addRow(4, new Label("Sexo:"), cmbSexo);
         formulario.addRow(5, new Label("Descripción:"), txtDescripcion);
         formulario.addRow(6, new Label("Fecha de ingreso:"), fechaIngreso);
+        formulario.addRow(7, new Label("Historial médico anterior:"), txtHistorialExistente);
+        formulario.addRow(8, new Label("Fecha del nuevo registro:"), fechaRegistroMedico);
+        formulario.addRow(9, new Label("Nueva anotación médica:"), txtRegistroMedico);
+
+        if (!esNuevo && animalOriginal.getHistorialMedico() != null) {
+            String historial = animalOriginal.getHistorialMedico().stream()
+                    .map(registro -> {
+                        Date fecha = registro.getDate("fecha");
+
+                        String fechaTexto = fecha != null
+                                ? new java.text.SimpleDateFormat("dd/MM/yyyy").format(fecha)
+                                : "Sin fecha";
+
+                        return fechaTexto + " - " + registro.getString("descripcion");
+                    })
+                    .collect(Collectors.joining("\n"));
+
+            txtHistorialExistente.setText(historial);
+        } else {
+            txtHistorialExistente.setText("Sin registros médicos");
+        }
 
         dialogo.getDialogPane().setContent(formulario);
 
@@ -177,10 +231,16 @@ public class AnimalController {
                 if (!esNuevo) {
                     animal.setId(animalOriginal.getId());
                     animal.setEstado(animalOriginal.getEstado());
+
+                    // Copiar el historial existente para conservar todas las anotaciones
                     animal.setHistorialMedico(
-                            animalOriginal.getHistorialMedico()
+                            animalOriginal.getHistorialMedico() != null
+                                    ? new ArrayList<>(animalOriginal.getHistorialMedico())
+                                    : new ArrayList<>()
                     );
+
                     animal.setEliminado(animalOriginal.getEliminado());
+
                 } else {
                     animal.setHistorialMedico(new ArrayList<>());
                     animal.setEliminado(false);
@@ -201,6 +261,28 @@ public class AnimalController {
                     );
 
                     animal.setFechaIngreso(fecha);
+                }
+
+                // Añadir una anotación médica si se han rellenado los campos
+                String descripcionMedica = txtRegistroMedico.getText().trim();
+                LocalDate fechaMedica = fechaRegistroMedico.getValue();
+
+                if (!descripcionMedica.isEmpty() || fechaMedica != null) {
+
+                    if (descripcionMedica.isEmpty() || fechaMedica == null) {
+                        mostrarAviso("Para añadir una anotación médica debes indicar la fecha y la descripción.");
+                        return;
+                    }
+
+                    Date fechaRegistro = Date.from(
+                            fechaMedica.atStartOfDay(ZoneId.systemDefault()).toInstant()
+                    );
+
+                    Document registro = new Document()
+                            .append("fecha", fechaRegistro)
+                            .append("descripcion", descripcionMedica);
+
+                    animal.getHistorialMedico().add(registro);
                 }
 
                 if (esNuevo) {
